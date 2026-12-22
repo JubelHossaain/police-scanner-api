@@ -21,19 +21,17 @@ US_STATES = {
     "WI": "Wisconsin", "WY": "Wyoming", "DC": "District of Columbia"
 }
 
-# আসল পুলিশ/ফায়ার/ইএমএস ওয়াকি-টকি স্ক্যানার শনাক্ত করার শব্দ
 STRICT_SCANNER_KEYWORDS = [
     "police", "dispatch", "sheriff", "scanner", "public safety",
     "state patrol", "highway patrol", "trooper", "fire department",
     "fire/ems", "fire & ems", "fire and ems", "nypd", "lapd", "cpd", "chp",
-    "county fire", "county sheriff", "city police", "ems", "rescue", "atc"
+    "county fire", "county sheriff", "city police", "ems", "rescue", "atc", "aviation"
 ]
 
-# শুধুমাত্র মিউজিক, স্পোর্টস ও বাণিজ্যিক এফএম চ্যানেল বাদ দেওয়ার তালিকা ("radio" সরানো হয়েছে)
 BLOCKED_KEYWORDS = [
     "music", "hits", "rock", "pop", "jazz", "hip hop", "rap",
     "country", "sports", "podcast", "comedy", "oldies",
-    "gospel", "christian", "mix", "top 40", "classic", "soul",
+    "gospel", "christian", "top 40", "classic", "soul",
     "r&b", "blues", "metal", "indie", "dance", "edm", "latin", "spanish",
     "reggae", "lounge", "chill", "live365", "iheart", "npr", "bbc",
     "university", "college", "smooth", "acoustic", "beats", "dj"
@@ -43,28 +41,23 @@ def is_pure_walkie_talkie(name, tags, url, bitrate=0):
     combined = f"{name} {tags}".lower()
     url_lower = url.lower()
     
-    # বাণিজ্যিক FM/AM ফ্রিকোয়েন্সি (যেমন: 98.5 FM, 101.1) বাদ
     if re.search(r'\b\d{2,3}\.\d\s*(?:fm|am)?\b', name.lower()):
         return False
-    # US বাণিজ্যিক রেডিও কল-সাইন (যেমন: WNYC, KROQ) বাদ
     if re.match(r'^[KW][A-Z]{3}\b', name):
         return False
         
-    # গানের বা বাণিজ্যিক চ্যানেলের শব্দ থাকলে বাদ
     for bad in BLOCKED_KEYWORDS:
         if re.search(rf'\b{re.escape(bad)}\b', combined) or bad in url_lower:
             return False
             
-    # খুব হাই-বিটরেট মিউজিক স্ট্রিম (192kbps+) বাদ
     try:
         if bitrate and int(bitrate) >= 192:
             return False
     except ValueError:
         pass
         
-    # নাম বা ট্যাগে পুলিশ/ডিসপ্যাচ/স্ক্যানার শব্দ থাকতে হবে
     for good in STRICT_SCANNER_KEYWORDS:
-        if re.search(rf'\b{re.escape(good)}\b', name.lower()):
+        if re.search(rf'\b{re.escape(good)}\b', combined):
             return True
             
     return False
@@ -91,20 +84,18 @@ def extract_subtitle(name, state):
 headers = {"User-Agent": "USPoliceScannerApp/1.0"}
 stations_by_url = {}
 
-# ==========================================
-# SOURCE 1: Radio Browser API
-# ==========================================
+# countrycode ফিল্টার ছাড়াই সার্চ করা হচ্ছে যাতে US-এর সব মিসিং কান্ট্রি কোডওয়ালা স্ক্যানারও আসে
 RB_HOSTS = ["de1.api.radio-browser.info", "at1.api.radio-browser.info", "nl1.api.radio-browser.info"]
 RB_QUERIES = [
-    {"countrycode": "US", "tag": "scanner", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "tag": "police", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "tag": "dispatch", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "tag": "public safety", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "police", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "dispatch", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "sheriff", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "scanner", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "fire", "hidebroken": "true", "limit": "500"}
+    {"tag": "scanner", "hidebroken": "true", "limit": "500"},
+    {"tag": "police", "hidebroken": "true", "limit": "500"},
+    {"tag": "dispatch", "hidebroken": "true", "limit": "500"},
+    {"tag": "public safety", "hidebroken": "true", "limit": "500"},
+    {"name": "police", "hidebroken": "true", "limit": "500"},
+    {"name": "dispatch", "hidebroken": "true", "limit": "500"},
+    {"name": "sheriff", "hidebroken": "true", "limit": "500"},
+    {"name": "scanner", "hidebroken": "true", "limit": "500"},
+    {"name": "patrol", "hidebroken": "true", "limit": "500"}
 ]
 
 for params in RB_QUERIES:
@@ -120,16 +111,21 @@ for params in RB_QUERIES:
                     name = item.get("name", "").strip()
                     tags = item.get("tags", "")
                     bitrate = item.get("bitrate", 0)
+                    country = (item.get("countrycode") or "").upper()
+                    raw_state = item.get("state", "")
                     
                     if not stream_url or not name or stream_url in stations_by_url:
                         continue
                     if not is_pure_walkie_talkie(name, tags, stream_url, bitrate):
                         continue
                         
-                    raw_state = item.get("state", "")
+                    final_state = normalize_state(raw_state, name)
+                    # শুধু US অথবা US স্টেট শনাক্ত হওয়া স্টেশনগুলো নেওয়া হচ্ছে
+                    if country != "US" and final_state == "Other / National":
+                        continue
+                        
                     votes = item.get("votes", 0)
                     station_id = item.get("stationuuid") or hashlib.md5(stream_url.encode()).hexdigest()
-                    final_state = normalize_state(raw_state, name)
                     
                     stations_by_url[stream_url] = {
                         "id": station_id,
@@ -145,9 +141,7 @@ for params in RB_QUERIES:
         except Exception:
             continue
 
-# ==========================================
-# SOURCE 2: Xiph / Icecast Public Directory
-# ==========================================
+# Xiph / Icecast Directory
 try:
     icecast_url = "https://dir." + "xiph.org/yp.xml"
     req = urllib.request.Request(icecast_url, headers=headers)
@@ -179,11 +173,11 @@ try:
                     "isLive": True
                 }
 except Exception as e:
-    print(f"Icecast directory fetch skipped: {e}")
+    print(f"Icecast skipped: {e}")
 
 stations_list = sorted(stations_by_url.values(), key=lambda x: (-x["listeners"], x["state"], x["name"]))
 
 with open("stations.json", "w", encoding="utf-8") as f:
     json.dump(stations_list, f, indent=2, ensure_ascii=False)
 
-print(f"Total unique pure walkie-talkie feeds saved: {len(stations_list)}")
+print(f"Total US scanner stations saved: {len(stations_list)}")
