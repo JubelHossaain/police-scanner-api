@@ -1,0 +1,31 @@
+name: Update Scanner Stations
+
+on:
+  schedule:
+    - cron: '0 0 * * *' # প্রতিদিন রাত ১২টায় (UTC) অটোমেটিক চলবে
+  workflow_dispatch: # ম্যানুয়ালি রান করার বাটন দিবে
+
+permissions:
+  contents: write
+
+jobs:
+  update-json:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Run fetch script
+        run: python fetch_stations.py
+
+      - name: Commit and push updated JSON
+        run: |
+          git config --local user.email "action@github.com"
+          git config --local user.name "GitHub Action"
+          git add stations.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update live stations" && git push)
