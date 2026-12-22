@@ -10,6 +10,16 @@
     "isLive": true
   },
   {
+    "id": "eafc329352d189d836f62e5060280091",
+    "name": "145.280 CA Repeater",
+    "state": "California",
+    "city": "California",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://radio.mnenergy.net:8000/CA280",
+    "isLive": true
+  },
+  {
     "id": "23196437aadf7866025104a499b657f9",
     "name": "Baltimore City Fire",
     "state": "Maryland",
@@ -17,6 +27,26 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://52.73.63.36:8000/baltimorefire",
+    "isLive": true
+  },
+  {
+    "id": "ab696b2d5965b767de130398dd2f9e32",
+    "name": "44F911-VHF - Lapeer County Michigan, Fire Dispatch 151.1300 - moses.bz",
+    "state": "Michigan",
+    "city": "Lapeer County, Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://audio.moses.bz:80/44f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "d9b5fdb4eda63947b0ff89fe603745d1",
+    "name": "76F911-VHF - Sanilac County Michigan, Fire Dispatch 151.01000 - moses.bz",
+    "state": "Michigan",
+    "city": "Sanilac County, Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://audio.moses.bz:80/76f911-vhf",
     "isLive": true
   },
   {
@@ -120,6 +150,36 @@
     "isLive": true
   },
   {
+    "id": "6d5bcb05497390797183c38e54cf8540",
+    "name": "Albany County Volunteer Fire Services",
+    "state": "USA / National",
+    "city": "Albany County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.wren.digital:8000/AlbanyCountyFire",
+    "isLive": true
+  },
+  {
+    "id": "7c452d8b1804d7633ea5a9b3407c66cc",
+    "name": "Ascenion Fire",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/ascension",
+    "isLive": true
+  },
+  {
+    "id": "b53b71ccdc3ff46bf5ab1e7fab321222",
+    "name": "Cinci FD",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/cincifd",
+    "isLive": true
+  },
+  {
     "id": "5ef048a5428e86319fd4b8643c5d14e7",
     "name": "Columbia/Montour PennDOT & Public Works",
     "state": "USA / National",
@@ -137,6 +197,16 @@
     "tags": "Old Time Radio OTR holiday",
     "listeners": 10,
     "streamUrl": "https://stream.kf7k.com/listen/cops/radio.mp3",
+    "isLive": true
+  },
+  {
+    "id": "6bfced6534b314f3e03dc93b4989d680",
+    "name": "East BAton Rouge",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/batonrouge",
     "isLive": true
   },
   {
@@ -220,6 +290,26 @@
     "isLive": true
   },
   {
+    "id": "812cd0578beb08c110e8299867c46c10",
+    "name": "Monroe County Fire Service Talkgroups",
+    "state": "USA / National",
+    "city": "Monroe County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.wren.digital:8000/MonroeCountyFire",
+    "isLive": true
+  },
+  {
+    "id": "68e73a3fb3fc0c502539ba30d97e1903",
+    "name": "Monroe Public Safety",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.kb2ear.net:8000/monroe.mp3",
+    "isLive": true
+  },
+  {
     "id": "6c5e16a5559e85c3ac4575643a7a02c6",
     "name": "Okecie Airport Warsaw Poland",
     "state": "USA / National",
@@ -267,6 +357,16 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://3f3a2680.edge.cloudrad.io:10088/live",
+    "isLive": true
+  },
+  {
+    "id": "593c367d814c68e218275c0c0e82c896",
+    "name": "ap-la-batonrouge",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/ap-la-batonrouge",
     "isLive": true
   },
   {
@@ -397,56 +497,6 @@
     "tags": "or,oregon,united states,usa",
     "listeners": 1,
     "streamUrl": "https://stream.zeno.fm/723rnfg25k0uv",
-    "isLive": true
-  },
-  {
-    "id": "cd192b68-46ac-4fa2-9eda-73fc4d84c8e1",
-    "name": "Radio Uncîon 7 Fire Ministries",
-    "state": "Pennsylvania",
-    "city": "Pennsylvania",
-    "tags": "pa,pennsylvania,united states,usa",
-    "listeners": 1,
-    "streamUrl": "https://server.livestreamingcp.com:8016/stream",
-    "isLive": true
-  },
-  {
-    "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
-    "name": "Bay County Scanner",
-    "state": "USA / National",
-    "city": "Bay County",
-    "tags": "",
-    "listeners": 1,
-    "streamUrl": "http://feeds.baycountyscanner.org:8010/scanner.mp3",
-    "isLive": true
-  },
-  {
-    "id": "2902b289-aa78-4177-bafe-51b80a186770",
-    "name": "Kamloops Fire Rescue Scanner",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "",
-    "listeners": 1,
-    "streamUrl": "http://icecast0.scanbc.com/kamloops",
-    "isLive": true
-  },
-  {
-    "id": "15df1c87-b96e-4496-99ed-6513bb9ceacc",
-    "name": "Travis County Police",
-    "state": "USA / National",
-    "city": "Travis County",
-    "tags": "austin,police,travis county",
-    "listeners": 1,
-    "streamUrl": "http://audio1.radioreference.com/907330774",
-    "isLive": true
-  },
-  {
-    "id": "5cbcf635-0f99-4b88-a7b1-14c6f19b202b",
-    "name": "Vashon Island Alerts 1650 AM - Vashon Island, Washington",
-    "state": "Washington",
-    "city": "Washington",
-    "tags": "emergency & public safety,information,local information",
-    "listeners": 1,
-    "streamUrl": "https://ice23.securenetsystems.net/VOV1650",
     "isLive": true
   }
 ]
