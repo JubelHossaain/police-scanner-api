@@ -21,42 +21,48 @@ US_STATES = {
     "WI": "Wisconsin", "WY": "Wyoming", "DC": "District of Columbia"
 }
 
+# আসল পুলিশ/ফায়ার/ইএমএস ওয়াকি-টকি স্ক্যানার শনাক্ত করার শব্দ
 STRICT_SCANNER_KEYWORDS = [
     "police", "dispatch", "sheriff", "scanner", "public safety",
     "state patrol", "highway patrol", "trooper", "fire department",
     "fire/ems", "fire & ems", "fire and ems", "nypd", "lapd", "cpd", "chp",
-    "county fire", "county sheriff", "city police", "ems dispatch"
+    "county fire", "county sheriff", "city police", "ems", "rescue", "atc"
 ]
 
+# শুধুমাত্র মিউজিক, স্পোর্টস ও বাণিজ্যিক এফএম চ্যানেল বাদ দেওয়ার তালিকা ("radio" সরানো হয়েছে)
 BLOCKED_KEYWORDS = [
-    "music", "hits", "fm", "am", "rock", "pop", "jazz", "hip hop", "rap",
-    "country", "news", "talk", "sports", "podcast", "comedy", "oldies",
-    "gospel", "christian", "radio", "mix", "top 40", "classic", "soul",
+    "music", "hits", "rock", "pop", "jazz", "hip hop", "rap",
+    "country", "sports", "podcast", "comedy", "oldies",
+    "gospel", "christian", "mix", "top 40", "classic", "soul",
     "r&b", "blues", "metal", "indie", "dance", "edm", "latin", "spanish",
     "reggae", "lounge", "chill", "live365", "iheart", "npr", "bbc",
-    "streamguys", "townsquare", "audacy", "cumulus", "university", "college"
+    "university", "college", "smooth", "acoustic", "beats", "dj"
 ]
 
 def is_pure_walkie_talkie(name, tags, url, bitrate=0):
     combined = f"{name} {tags}".lower()
     url_lower = url.lower()
     
-    # FM/AM ফ্রিকোয়েন্সি বা বাণিজ্যিক কল-সাইন বাদ
-    if re.search(r'\b\d{2,3}\.\d\b', name):
+    # বাণিজ্যিক FM/AM ফ্রিকোয়েন্সি (যেমন: 98.5 FM, 101.1) বাদ
+    if re.search(r'\b\d{2,3}\.\d\s*(?:fm|am)?\b', name.lower()):
         return False
+    # US বাণিজ্যিক রেডিও কল-সাইন (যেমন: WNYC, KROQ) বাদ
     if re.match(r'^[KW][A-Z]{3}\b', name):
         return False
         
-    # মিউজিক বা বাণিজ্যিক ব্রডকাস্ট সার্ভার বাদ
+    # গানের বা বাণিজ্যিক চ্যানেলের শব্দ থাকলে বাদ
     for bad in BLOCKED_KEYWORDS:
         if re.search(rf'\b{re.escape(bad)}\b', combined) or bad in url_lower:
             return False
             
-    # 128kbps বা তার বেশি বিটরেটের মিউজিক স্ট্রিম বাদ
-    if bitrate and int(bitrate) >= 128:
-        return False
+    # খুব হাই-বিটরেট মিউজিক স্ট্রিম (192kbps+) বাদ
+    try:
+        if bitrate and int(bitrate) >= 192:
+            return False
+    except ValueError:
+        pass
         
-    # নামের ভেতর আসল পুলিশ/ডিসপ্যাচ শব্দ চেক
+    # নাম বা ট্যাগে পুলিশ/ডিসপ্যাচ/স্ক্যানার শব্দ থাকতে হবে
     for good in STRICT_SCANNER_KEYWORDS:
         if re.search(rf'\b{re.escape(good)}\b', name.lower()):
             return True
@@ -83,10 +89,10 @@ def extract_subtitle(name, state):
     return state
 
 headers = {"User-Agent": "USPoliceScannerApp/1.0"}
-stations_by_url = {} # ডুপ্লিকেট স্ট্রিম URL এড়ানোর জন্য
+stations_by_url = {}
 
 # ==========================================
-# SOURCE 1: Radio Browser API (Deep Search)
+# SOURCE 1: Radio Browser API
 # ==========================================
 RB_HOSTS = ["de1.api.radio-browser.info", "at1.api.radio-browser.info", "nl1.api.radio-browser.info"]
 RB_QUERIES = [
@@ -98,7 +104,7 @@ RB_QUERIES = [
     {"countrycode": "US", "name": "dispatch", "hidebroken": "true", "limit": "500"},
     {"countrycode": "US", "name": "sheriff", "hidebroken": "true", "limit": "500"},
     {"countrycode": "US", "name": "scanner", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "patrol", "hidebroken": "true", "limit": "300"}
+    {"countrycode": "US", "name": "fire", "hidebroken": "true", "limit": "500"}
 ]
 
 for params in RB_QUERIES:
@@ -143,7 +149,7 @@ for params in RB_QUERIES:
 # SOURCE 2: Xiph / Icecast Public Directory
 # ==========================================
 try:
-    icecast_url = "https://xiph.org"
+    icecast_url = "https://dir." + "xiph.org/yp.xml"
     req = urllib.request.Request(icecast_url, headers=headers)
     with urllib.request.urlopen(req, timeout=25) as response:
         xml_data = response.read()
@@ -160,7 +166,6 @@ try:
                 continue
                 
             final_state = normalize_state("", name)
-            # শুধু যেসব স্ট্রিমের নাম থেকে US স্টেট শনাক্ত হয়েছে সেগুলোই নেওয়া হচ্ছে
             if final_state != "Other / National":
                 station_id = hashlib.md5(stream_url.encode()).hexdigest()
                 stations_by_url[stream_url] = {
@@ -176,10 +181,9 @@ try:
 except Exception as e:
     print(f"Icecast directory fetch skipped: {e}")
 
-# জনপ্রিয়তা ও স্টেট অনুযায়ী সাজানো
 stations_list = sorted(stations_by_url.values(), key=lambda x: (-x["listeners"], x["state"], x["name"]))
 
 with open("stations.json", "w", encoding="utf-8") as f:
     json.dump(stations_list, f, indent=2, ensure_ascii=False)
 
-print(f"Total unique pure walkie-talkie feeds saved from all sources: {len(stations_list)}")
+print(f"Total unique pure walkie-talkie feeds saved: {len(stations_list)}")
