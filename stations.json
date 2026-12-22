@@ -1,65 +1,5 @@
 [
   {
-    "id": "9614ed70-0601-11e8-ae97-52543be04c81",
-    "name": "SomaFM SF 10-33 (128k MP3)",
-    "state": "California",
-    "city": "California",
-    "tags": "ambient,experimental,fire scanner,live,mix",
-    "listeners": 518,
-    "streamUrl": "https://ice6.somafm.com/sf1033-128-mp3",
-    "isLive": true
-  },
-  {
-    "id": "9d6d9530-ce29-45f5-af50-8f052716544e",
-    "name": "SomaFM SF Police Scanner",
-    "state": "California",
-    "city": "California",
-    "tags": "police scanner",
-    "listeners": 139,
-    "streamUrl": "https://ice2.somafm.com/scanner-128-mp3",
-    "isLive": true
-  },
-  {
-    "id": "15df1c87-b96e-4496-99ed-6513bb9ceacc",
-    "name": "Travis County Police",
-    "state": "USA / National",
-    "city": "Travis County",
-    "tags": "austin,police,travis county",
-    "listeners": 128,
-    "streamUrl": "http://audio1.radioreference.com/907330774",
-    "isLive": true
-  },
-  {
-    "id": "939f3069-9b4c-4445-b547-6b055a0de607",
-    "name": "Shouting Fire (Smart Metadata AAC)",
-    "state": "California",
-    "city": "California",
-    "tags": "",
-    "listeners": 57,
-    "streamUrl": "http://shoutingfire-ice.streamguys1.com/smartmetadata-live-aac",
-    "isLive": true
-  },
-  {
-    "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
-    "name": "Bay County Scanner",
-    "state": "USA / National",
-    "city": "Bay County",
-    "tags": "",
-    "listeners": 18,
-    "streamUrl": "http://feeds.baycountyscanner.org:8010/scanner.mp3",
-    "isLive": true
-  },
-  {
-    "id": "583d4269-d589-424f-9048-24d6ce997e79",
-    "name": "Shouting Fire (AAC)",
-    "state": "California",
-    "city": "California",
-    "tags": "",
-    "listeners": 17,
-    "streamUrl": "http://shoutingfire-ice.streamguys1.com/live-aac",
-    "isLive": true
-  },
-  {
     "id": "e8a924ea5aac7779114877efb512956d",
     "name": "38 LSB From Phoenix, AZ (CB RADIO)",
     "state": "Arizona",
@@ -70,16 +10,6 @@
     "isLive": true
   },
   {
-    "id": "eafc329352d189d836f62e5060280091",
-    "name": "145.280 CA Repeater",
-    "state": "California",
-    "city": "California",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://radio.mnenergy.net:8000/CA280",
-    "isLive": true
-  },
-  {
     "id": "23196437aadf7866025104a499b657f9",
     "name": "Baltimore City Fire",
     "state": "Maryland",
@@ -87,26 +17,6 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://52.73.63.36:8000/baltimorefire",
-    "isLive": true
-  },
-  {
-    "id": "ab696b2d5965b767de130398dd2f9e32",
-    "name": "44F911-VHF - Lapeer County Michigan, Fire Dispatch 151.1300 - moses.bz",
-    "state": "Michigan",
-    "city": "Lapeer County, Michigan",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://audio.moses.bz:80/44f911-vhf",
-    "isLive": true
-  },
-  {
-    "id": "d9b5fdb4eda63947b0ff89fe603745d1",
-    "name": "76F911-VHF - Sanilac County Michigan, Fire Dispatch 151.01000 - moses.bz",
-    "state": "Michigan",
-    "city": "Sanilac County, Michigan",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://audio.moses.bz:80/76f911-vhf",
     "isLive": true
   },
   {
@@ -210,26 +120,6 @@
     "isLive": true
   },
   {
-    "id": "7c452d8b1804d7633ea5a9b3407c66cc",
-    "name": "Ascenion Fire",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://52.73.63.36:8000/ascension",
-    "isLive": true
-  },
-  {
-    "id": "b53b71ccdc3ff46bf5ab1e7fab321222",
-    "name": "Cinci FD",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://52.73.63.36:8000/cincifd",
-    "isLive": true
-  },
-  {
     "id": "5ef048a5428e86319fd4b8643c5d14e7",
     "name": "Columbia/Montour PennDOT & Public Works",
     "state": "USA / National",
@@ -247,16 +137,6 @@
     "tags": "Old Time Radio OTR holiday",
     "listeners": 10,
     "streamUrl": "https://stream.kf7k.com/listen/cops/radio.mp3",
-    "isLive": true
-  },
-  {
-    "id": "6bfced6534b314f3e03dc93b4989d680",
-    "name": "East BAton Rouge",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://52.73.63.36:8000/batonrouge",
     "isLive": true
   },
   {
@@ -340,26 +220,6 @@
     "isLive": true
   },
   {
-    "id": "812cd0578beb08c110e8299867c46c10",
-    "name": "Monroe County Fire Service Talkgroups",
-    "state": "USA / National",
-    "city": "Monroe County",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://icecast.wren.digital:8000/MonroeCountyFire",
-    "isLive": true
-  },
-  {
-    "id": "68e73a3fb3fc0c502539ba30d97e1903",
-    "name": "Monroe Public Safety",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://icecast.kb2ear.net:8000/monroe.mp3",
-    "isLive": true
-  },
-  {
     "id": "6c5e16a5559e85c3ac4575643a7a02c6",
     "name": "Okecie Airport Warsaw Poland",
     "state": "USA / National",
@@ -410,26 +270,6 @@
     "isLive": true
   },
   {
-    "id": "5cbcf635-0f99-4b88-a7b1-14c6f19b202b",
-    "name": "Vashon Island Alerts 1650 AM - Vashon Island, Washington",
-    "state": "Washington",
-    "city": "Washington",
-    "tags": "emergency & public safety,information,local information",
-    "listeners": 4,
-    "streamUrl": "https://ice23.securenetsystems.net/VOV1650",
-    "isLive": true
-  },
-  {
-    "id": "2902b289-aa78-4177-bafe-51b80a186770",
-    "name": "Kamloops Fire Rescue Scanner",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "",
-    "listeners": 3,
-    "streamUrl": "http://icecast0.scanbc.com/kamloops",
-    "isLive": true
-  },
-  {
     "id": "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
     "name": "San Mateo Fire Dispatch Control 1",
     "state": "California",
@@ -437,6 +277,46 @@
     "tags": "ca,california,united states,usa",
     "listeners": 1,
     "streamUrl": "https://cast1.sql2.smrn.com/7401/",
+    "isLive": true
+  },
+  {
+    "id": "583d4269-d589-424f-9048-24d6ce997e79",
+    "name": "Shouting Fire (AAC)",
+    "state": "California",
+    "city": "California",
+    "tags": "",
+    "listeners": 1,
+    "streamUrl": "http://shoutingfire-ice.streamguys1.com/live-aac",
+    "isLive": true
+  },
+  {
+    "id": "939f3069-9b4c-4445-b547-6b055a0de607",
+    "name": "Shouting Fire (Smart Metadata AAC)",
+    "state": "California",
+    "city": "California",
+    "tags": "",
+    "listeners": 1,
+    "streamUrl": "http://shoutingfire-ice.streamguys1.com/smartmetadata-live-aac",
+    "isLive": true
+  },
+  {
+    "id": "9614ed70-0601-11e8-ae97-52543be04c81",
+    "name": "SomaFM SF 10-33 (128k MP3)",
+    "state": "California",
+    "city": "California",
+    "tags": "ambient,experimental,fire scanner,live,mix",
+    "listeners": 1,
+    "streamUrl": "https://ice6.somafm.com/sf1033-128-mp3",
+    "isLive": true
+  },
+  {
+    "id": "9d6d9530-ce29-45f5-af50-8f052716544e",
+    "name": "SomaFM SF Police Scanner",
+    "state": "California",
+    "city": "California",
+    "tags": "police scanner",
+    "listeners": 1,
+    "streamUrl": "https://ice6.somafm.com/scanner-128-mp3",
     "isLive": true
   },
   {
@@ -497,6 +377,76 @@
     "tags": "ga,georgia,united states,usa",
     "listeners": 1,
     "streamUrl": "https://stream.zeno.fm/eg4mh72ybfhvv",
+    "isLive": true
+  },
+  {
+    "id": "01086bcb-285f-4991-96d4-879584266337",
+    "name": "Fire Vibes Radio",
+    "state": "New York",
+    "city": "New York",
+    "tags": "new york,ny,united states,usa",
+    "listeners": 1,
+    "streamUrl": "https://firevibesradio1.radioca.st/",
+    "isLive": true
+  },
+  {
+    "id": "55d899ea-593d-455a-89f8-6cb7cb863a22",
+    "name": "Omega Fire Oregon Radio",
+    "state": "Oregon",
+    "city": "Oregon",
+    "tags": "or,oregon,united states,usa",
+    "listeners": 1,
+    "streamUrl": "https://stream.zeno.fm/723rnfg25k0uv",
+    "isLive": true
+  },
+  {
+    "id": "cd192b68-46ac-4fa2-9eda-73fc4d84c8e1",
+    "name": "Radio Uncîon 7 Fire Ministries",
+    "state": "Pennsylvania",
+    "city": "Pennsylvania",
+    "tags": "pa,pennsylvania,united states,usa",
+    "listeners": 1,
+    "streamUrl": "https://server.livestreamingcp.com:8016/stream",
+    "isLive": true
+  },
+  {
+    "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
+    "name": "Bay County Scanner",
+    "state": "USA / National",
+    "city": "Bay County",
+    "tags": "",
+    "listeners": 1,
+    "streamUrl": "http://feeds.baycountyscanner.org:8010/scanner.mp3",
+    "isLive": true
+  },
+  {
+    "id": "2902b289-aa78-4177-bafe-51b80a186770",
+    "name": "Kamloops Fire Rescue Scanner",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "",
+    "listeners": 1,
+    "streamUrl": "http://icecast0.scanbc.com/kamloops",
+    "isLive": true
+  },
+  {
+    "id": "15df1c87-b96e-4496-99ed-6513bb9ceacc",
+    "name": "Travis County Police",
+    "state": "USA / National",
+    "city": "Travis County",
+    "tags": "austin,police,travis county",
+    "listeners": 1,
+    "streamUrl": "http://audio1.radioreference.com/907330774",
+    "isLive": true
+  },
+  {
+    "id": "5cbcf635-0f99-4b88-a7b1-14c6f19b202b",
+    "name": "Vashon Island Alerts 1650 AM - Vashon Island, Washington",
+    "state": "Washington",
+    "city": "Washington",
+    "tags": "emergency & public safety,information,local information",
+    "listeners": 1,
+    "streamUrl": "https://ice23.securenetsystems.net/VOV1650",
     "isLive": true
   }
 ]
