@@ -1,72 +1,12 @@
 [
   {
-    "id": "9614ed70-0601-11e8-ae97-52543be04c81",
-    "name": "SomaFM SF 10-33 (128k MP3)",
-    "state": "California",
-    "city": "California",
-    "tags": "ambient,experimental,fire scanner,live,mix",
-    "listeners": 518,
-    "streamUrl": "https://ice6.somafm.com/sf1033-128-mp3",
-    "isLive": true
-  },
-  {
-    "id": "9d6d9530-ce29-45f5-af50-8f052716544e",
-    "name": "SomaFM SF Police Scanner",
-    "state": "California",
-    "city": "California",
-    "tags": "police scanner",
-    "listeners": 139,
-    "streamUrl": "https://ice2.somafm.com/scanner-128-mp3",
-    "isLive": true
-  },
-  {
-    "id": "15df1c87-b96e-4496-99ed-6513bb9ceacc",
-    "name": "Travis County Police",
+    "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
+    "name": "Bay County Scanner",
     "state": "Other / National",
-    "city": "Travis County",
-    "tags": "austin,police,travis county",
-    "listeners": 128,
-    "streamUrl": "http://audio1.radioreference.com/907330774",
-    "isLive": true
-  },
-  {
-    "id": "0b882807-0f2e-11e8-ae97-52543be04c81",
-    "name": "KCNR 1460 Free Fire Radio",
-    "state": "California",
-    "city": "California",
-    "tags": "1460 am,free fire radio,jefferson state of mine,kcnr,kcnr 1460,norcal,redding",
-    "listeners": 88,
-    "streamUrl": "http://apps.kcnr1460.com:8000/kcnr1460.mp3",
-    "isLive": true
-  },
-  {
-    "id": "939f3069-9b4c-4445-b547-6b055a0de607",
-    "name": "Shouting Fire (Smart Metadata AAC)",
-    "state": "California",
-    "city": "California",
+    "city": "Bay County",
     "tags": "",
-    "listeners": 57,
-    "streamUrl": "http://shoutingfire-ice.streamguys1.com/smartmetadata-live-aac",
-    "isLive": true
-  },
-  {
-    "id": "583d4269-d589-424f-9048-24d6ce997e79",
-    "name": "Shouting Fire (AAC)",
-    "state": "California",
-    "city": "California",
-    "tags": "",
-    "listeners": 17,
-    "streamUrl": "http://shoutingfire-ice.streamguys1.com/live-aac",
-    "isLive": true
-  },
-  {
-    "id": "7cab7a1b-59bb-4225-a07b-732582f575ee",
-    "name": "Radio Shouting Fire",
-    "state": "Nevada",
-    "city": "Nevada",
-    "tags": "alternative,community,independent radio,indie",
-    "listeners": 3,
-    "streamUrl": "https://shoutingfire-ice.streamguys1.com/smartmetadata-live",
+    "listeners": 18,
+    "streamUrl": "http://feeds.baycountyscanner.org:8010/scanner.mp3",
     "isLive": true
   },
   {
@@ -77,116 +17,6 @@
     "tags": "ca,california,united states,usa",
     "listeners": 0,
     "streamUrl": "https://cast1.sql2.smrn.com/7401/",
-    "isLive": true
-  },
-  {
-    "id": "9a20a00d-0eed-4085-9a45-2803d8fbca7a",
-    "name": "Holy Fire Radio",
-    "state": "Florida",
-    "city": "Florida",
-    "tags": "florida,usa",
-    "listeners": 0,
-    "streamUrl": "https://audio.livecastnet.com:1555/stream",
-    "isLive": true
-  },
-  {
-    "id": "1d606eda-3658-4bc5-8ffa-764ac94ce24f",
-    "name": "TrunkRelay.org - Flagler County FL Fire & EMS P25 Scanner",
-    "state": "Florida",
-    "city": "Flagler County, Florida",
-    "tags": "dispatch,ems,fire,flagler,florida,p25,public safety,scanner",
-    "listeners": 0,
-    "streamUrl": "https://trunkrelay.org/stream/flagler-county-fl.mp3",
-    "isLive": true
-  },
-  {
-    "id": "f74af9df-4ebb-47c5-be4c-8f422d8a4a1d",
-    "name": "TrunkRelay.org - Florida Fire & EMS P25 Dispatch (Ad-Free AI Transcripts)",
-    "state": "Florida",
-    "city": "Florida",
-    "tags": "ad-free,dispatch,ems,fire,florida,p25,public safety,scanner",
-    "listeners": 0,
-    "streamUrl": "https://trunkrelay.org/stream/florida-fire-ems.mp3",
-    "isLive": true
-  },
-  {
-    "id": "eac8609e-57ab-4184-971c-01b2626e5218",
-    "name": "TrunkRelay.org - St. Johns County FL Fire Rescue P25 Scanner",
-    "state": "Florida",
-    "city": "Johns County, Florida",
-    "tags": "ems,fire,florida,p25,public safety,scanner,st augustine,st johns",
-    "listeners": 0,
-    "streamUrl": "https://trunkrelay.org/stream/st-johns-county-fl.mp3",
-    "isLive": true
-  },
-  {
-    "id": "c56cf59c-31f9-49c3-af77-bf10489d1376",
-    "name": "TrunkRelay.org - Volusia County FL Fire Rescue VHF 154.340 Scanner",
-    "state": "Florida",
-    "city": "Volusia County, Florida",
-    "tags": "daytona beach,ems,fire,florida,public safety,scanner,vhf,volusia",
-    "listeners": 0,
-    "streamUrl": "https://trunkrelay.org/stream/volusia-county-fl.mp3",
-    "isLive": true
-  },
-  {
-    "id": "863b5b15-2e1c-4241-a6f2-afd58a96306f",
-    "name": "Fire Hott Radio",
-    "state": "Georgia",
-    "city": "Georgia",
-    "tags": "ga,georgia,united states,usa",
-    "listeners": 0,
-    "streamUrl": "https://stream.zeno.fm/eg4mh72ybfhvv",
-    "isLive": true
-  },
-  {
-    "id": "4cf44ed5-6eb0-4e70-85cd-67d9c422d490",
-    "name": "Angel Fire Radio®",
-    "state": "New Mexico",
-    "city": "New Mexico",
-    "tags": "new mexico,nm,united states,usa",
-    "listeners": 0,
-    "streamUrl": "https://streaming.live365.com/a63504",
-    "isLive": true
-  },
-  {
-    "id": "01086bcb-285f-4991-96d4-879584266337",
-    "name": "Fire Vibes Radio",
-    "state": "New York",
-    "city": "New York",
-    "tags": "new york,ny,united states,usa",
-    "listeners": 0,
-    "streamUrl": "https://firevibesradio1.radioca.st/",
-    "isLive": true
-  },
-  {
-    "id": "55d899ea-593d-455a-89f8-6cb7cb863a22",
-    "name": "Omega Fire Oregon Radio",
-    "state": "Oregon",
-    "city": "Oregon",
-    "tags": "or,oregon,united states,usa",
-    "listeners": 0,
-    "streamUrl": "https://stream.zeno.fm/723rnfg25k0uv",
-    "isLive": true
-  },
-  {
-    "id": "cd192b68-46ac-4fa2-9eda-73fc4d84c8e1",
-    "name": "Radio Uncîon 7 Fire Ministries",
-    "state": "Pennsylvania",
-    "city": "Pennsylvania",
-    "tags": "pa,pennsylvania,united states,usa",
-    "listeners": 0,
-    "streamUrl": "https://server.livestreamingcp.com:8016/stream",
-    "isLive": true
-  },
-  {
-    "id": "281f732c-f043-442c-8ebb-6261a9c6dafb",
-    "name": "KSFR Spit Fire Radio",
-    "state": "Texas",
-    "city": "Texas",
-    "tags": "texas,tx,united states,usa",
-    "listeners": 0,
-    "streamUrl": "https://streaming.live365.com/a81669",
     "isLive": true
   }
 ]
