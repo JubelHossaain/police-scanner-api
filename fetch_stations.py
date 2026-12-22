@@ -1,7 +1,6 @@
 import json
 import urllib.request
 
-# US-এর 'scanner' এবং 'police' ট্যাগের সচল স্টেশন খোঁজার API
 API_URLS = [
     "https://radio-browser.info",
     "https://radio-browser.info"
@@ -21,7 +20,6 @@ for url in API_URLS:
                 name = item.get("name", "").strip()
                 state = item.get("state", "").strip() or "United States"
                 
-                # শুধু ভ্যালিড ও সচল স্ট্রিম যোগ করা হচ্ছে
                 if station_id and stream_url and item.get("lastcheckok") == 1:
                     stations_dict[station_id] = {
                         "id": station_id,
@@ -34,7 +32,6 @@ for url in API_URLS:
     except Exception as e:
         print(f"Error fetching {url}: {e}")
 
-# নামের বর্ণানুক্রমে সাজানো
 stations_list = sorted(stations_dict.values(), key=lambda x: x["name"])
 
 with open("stations.json", "w", encoding="utf-8") as f:
