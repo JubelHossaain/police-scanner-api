@@ -21,11 +21,28 @@ US_STATES = {
     "WI": "Wisconsin", "WY": "Wyoming", "DC": "District of Columbia"
 }
 
+# জনপ্রিয় শহর থেকে অটোমেটিক স্টেট শনাক্ত করার ম্যাপিং
+CITY_TO_STATE = {
+    "nypd": "New York", "fdny": "New York", "new york": "New York", "buffalo": "New York",
+    "lapd": "California", "los angeles": "California", "san francisco": "California", "san diego": "California", "chp": "California", "oakland": "California",
+    "chicago": "Illinois", "cpd": "Illinois", "cook county": "Illinois",
+    "houston": "Texas", "dallas": "Texas", "austin": "Texas", "san antonio": "Texas",
+    "miami": "Florida", "orlando": "Florida", "tampa": "Florida", "jacksonville": "Florida",
+    "detroit": "Michigan", "wayne county": "Michigan",
+    "philadelphia": "Pennsylvania", "pittsburgh": "Pennsylvania",
+    "phoenix": "Arizona", "tucson": "Arizona",
+    "seattle": "Washington", "portland": "Oregon", "denver": "Colorado",
+    "boston": "Massachusetts", "atlanta": "Georgia", "las vegas": "Nevada",
+    "baltimore": "Maryland", "cleveland": "Ohio", "columbus": "Ohio", "cincinnati": "Ohio",
+    "indianapolis": "Indiana", "milwaukee": "Wisconsin", "minneapolis": "Minnesota",
+    "st. louis": "Missouri", "kansas city": "Missouri", "nashville": "Tennessee", "memphis": "Tennessee",
+    "charlotte": "North Carolina", "new orleans": "Louisiana", "oklahoma city": "Oklahoma"
+}
+
 STRICT_SCANNER_KEYWORDS = [
     "police", "dispatch", "sheriff", "scanner", "public safety",
-    "state patrol", "highway patrol", "trooper", "fire department",
-    "fire/ems", "fire & ems", "fire and ems", "nypd", "lapd", "cpd", "chp",
-    "county fire", "county sheriff", "city police", "ems", "rescue", "atc", "aviation"
+    "state patrol", "highway patrol", "trooper", "fire", "ems",
+    "nypd", "lapd", "fdny", "cpd", "chp", "county", "rescue", "atc", "tower", "approach"
 ]
 
 BLOCKED_KEYWORDS = [
@@ -34,13 +51,14 @@ BLOCKED_KEYWORDS = [
     "gospel", "christian", "top 40", "classic", "soul",
     "r&b", "blues", "metal", "indie", "dance", "edm", "latin", "spanish",
     "reggae", "lounge", "chill", "live365", "iheart", "npr", "bbc",
-    "university", "college", "smooth", "acoustic", "beats", "dj"
+    "university", "college", "smooth", "acoustic", "beats", "dj", "house", "techno"
 ]
 
 def is_pure_walkie_talkie(name, tags, url, bitrate=0):
     combined = f"{name} {tags}".lower()
     url_lower = url.lower()
     
+    # বাণিজ্যিক FM/AM রেডিও ও কল-সাইন বাদ
     if re.search(r'\b\d{2,3}\.\d\s*(?:fm|am)?\b', name.lower()):
         return False
     if re.match(r'^[KW][A-Z]{3}\b', name):
@@ -67,35 +85,49 @@ def normalize_state(raw_state, station_name):
     for abbr, full_name in US_STATES.items():
         if clean.lower() == full_name.lower() or clean.upper() == abbr:
             return full_name
+            
     for abbr, full_name in US_STATES.items():
         if re.search(rf'\b{re.escape(full_name)}\b', station_name, re.IGNORECASE):
             return full_name
         if re.search(rf'(?:,|\(|\s-\s|\s){abbr}(?:\)|\s|$)', station_name):
             return full_name
-    return "Other / National"
+            
+    # শহরের নাম থেকে স্টেট বের করা
+    name_lower = station_name.lower()
+    for city_key, mapped_state in CITY_TO_STATE.items():
+        if re.search(rf'\b{re.escape(city_key)}\b', name_lower):
+            return mapped_state
+            
+    return "USA / National"
 
 def extract_subtitle(name, state):
     county_match = re.search(r'([A-Za-z\s]+County)', name, re.IGNORECASE)
     if county_match:
         county = county_match.group(1).strip().title()
-        return f"{county}, {state}" if state != "Other / National" else county
+        return f"{county}, {state}" if state != "USA / National" else county
     return state
 
 headers = {"User-Agent": "USPoliceScannerApp/1.0"}
 stations_by_url = {}
 
-# countrycode ফিল্টার ছাড়াই সার্চ করা হচ্ছে যাতে US-এর সব মিসিং কান্ট্রি কোডওয়ালা স্ক্যানারও আসে
 RB_HOSTS = ["de1.api.radio-browser.info", "at1.api.radio-browser.info", "nl1.api.radio-browser.info"]
+
+# hidebroken সরানো হয়েছে এবং অনেক বেশি ট্যাগ ও নাম যোগ করা হয়েছে যাতে ৫০+ ফিড আসে
 RB_QUERIES = [
-    {"tag": "scanner", "hidebroken": "true", "limit": "500"},
-    {"tag": "police", "hidebroken": "true", "limit": "500"},
-    {"tag": "dispatch", "hidebroken": "true", "limit": "500"},
-    {"tag": "public safety", "hidebroken": "true", "limit": "500"},
-    {"name": "police", "hidebroken": "true", "limit": "500"},
-    {"name": "dispatch", "hidebroken": "true", "limit": "500"},
-    {"name": "sheriff", "hidebroken": "true", "limit": "500"},
-    {"name": "scanner", "hidebroken": "true", "limit": "500"},
-    {"name": "patrol", "hidebroken": "true", "limit": "500"}
+    {"tag": "scanner", "limit": "500"},
+    {"tag": "police", "limit": "500"},
+    {"tag": "dispatch", "limit": "500"},
+    {"tag": "public safety", "limit": "500"},
+    {"tag": "emergency", "limit": "500"},
+    {"tag": "atc", "limit": "300"},
+    {"name": "police", "limit": "500"},
+    {"name": "dispatch", "limit": "500"},
+    {"name": "sheriff", "limit": "500"},
+    {"name": "scanner", "limit": "500"},
+    {"name": "fire", "limit": "500"},
+    {"name": "ems", "limit": "500"},
+    {"name": "patrol", "limit": "500"},
+    {"name": "county", "limit": "500"}
 ]
 
 for params in RB_QUERIES:
@@ -120,8 +152,9 @@ for params in RB_QUERIES:
                         continue
                         
                     final_state = normalize_state(raw_state, name)
-                    # শুধু US অথবা US স্টেট শনাক্ত হওয়া স্টেশনগুলো নেওয়া হচ্ছে
-                    if country != "US" and final_state == "Other / National":
+                    
+                    # অন্য দেশের (যেমন: UK, Australia, Germany) স্টেশন বাদ দিয়ে শুধু US/English স্ক্যানার রাখা
+                    if country and country not in ["US", "CA", ""]:
                         continue
                         
                     votes = item.get("votes", 0)
@@ -141,7 +174,7 @@ for params in RB_QUERIES:
         except Exception:
             continue
 
-# Xiph / Icecast Directory
+# Xiph / Icecast Directory থেকে সব পাবলিক স্ক্যানার আনা
 try:
     icecast_url = "https://dir." + "xiph.org/yp.xml"
     req = urllib.request.Request(icecast_url, headers=headers)
@@ -160,18 +193,17 @@ try:
                 continue
                 
             final_state = normalize_state("", name)
-            if final_state != "Other / National":
-                station_id = hashlib.md5(stream_url.encode()).hexdigest()
-                stations_by_url[stream_url] = {
-                    "id": station_id,
-                    "name": name,
-                    "state": final_state,
-                    "city": extract_subtitle(name, final_state),
-                    "tags": genre,
-                    "listeners": 1,
-                    "streamUrl": stream_url,
-                    "isLive": True
-                }
+            station_id = hashlib.md5(stream_url.encode()).hexdigest()
+            stations_by_url[stream_url] = {
+                "id": station_id,
+                "name": name,
+                "state": final_state,
+                "city": extract_subtitle(name, final_state),
+                "tags": genre,
+                "listeners": 1,
+                "streamUrl": stream_url,
+                "isLive": True
+            }
 except Exception as e:
     print(f"Icecast skipped: {e}")
 
@@ -180,4 +212,4 @@ stations_list = sorted(stations_by_url.values(), key=lambda x: (-x["listeners"],
 with open("stations.json", "w", encoding="utf-8") as f:
     json.dump(stations_list, f, indent=2, ensure_ascii=False)
 
-print(f"Total US scanner stations saved: {len(stations_list)}")
+print(f"Total scanner stations saved: {len(stations_list)}")
