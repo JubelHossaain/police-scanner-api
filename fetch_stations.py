@@ -10,68 +10,83 @@ HOSTS = [
 ]
 PATH = "/json/stations/search"
 
-# পাবলিক সেফটি এবং স্ক্যানার সংক্রান্ত সব সার্চ কোয়েরি
-QUERIES = [
-    {"countrycode": "US", "tag": "scanner", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "tag": "police", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "police dispatch", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "police", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "sheriff", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "fire and ems", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "public safety", "hidebroken": "true", "limit": "500"},
-    {"countrycode": "US", "name": "county", "tag": "scanner", "hidebroken": "true", "limit": "500"}
-]
+# ইউএসএ-র ৫০টি স্টেট + Washington D.C.-এর পূর্ণাঙ্গ তালিকা
+US_STATES = {
+    "AL": "Alabama", "AK": "Alaska", "AZ": "Arizona", "AR": "Arkansas",
+    "CA": "California", "CO": "Colorado", "CT": "Connecticut", "DE": "Delaware",
+    "FL": "Florida", "GA": "Georgia", "HI": "Hawaii", "ID": "Idaho",
+    "IL": "Illinois", "IN": "Indiana", "IA": "Iowa", "KS": "Kansas",
+    "KY": "Kentucky", "LA": "Louisiana", "ME": "Maine", "MD": "Maryland",
+    "MA": "Massachusetts", "MI": "Michigan", "MN": "Minnesota", "MS": "Mississippi",
+    "MO": "Missouri", "MT": "Montana", "NE": "Nebraska", "NV": "Nevada",
+    "NH": "New Hampshire", "NJ": "New Jersey", "NM": "New Mexico", "NY": "New York",
+    "NC": "North Carolina", "ND": "North Dakota", "OH": "Ohio", "OK": "Oklahoma",
+    "OR": "Oregon", "PA": "Pennsylvania", "RI": "Rhode Island", "SC": "South Carolina",
+    "SD": "South Dakota", "TN": "Tennessee", "TX": "Texas", "UT": "Utah",
+    "VT": "Vermont", "VA": "Virginia", "WA": "Washington", "WV": "West Virginia",
+    "WI": "Wisconsin", "WY": "Wyoming", "DC": "District of Columbia"
+}
 
 # যেসব শব্দ থাকলে আসল পুলিশ/ফায়ার স্ক্যানার হিসেবে গণ্য হবে
 INCLUDE_KEYWORDS = [
-    "police", "dispatch", "sheriff", "fire", "ems", "scanner", 
-    "public safety", "trooper", "patrol", "pd", "fd", "emergency services", "rescue"
+    "police", "dispatch", "sheriff", "fire", "ems", "scanner",
+    "public safety", "trooper", "patrol", "pd", "fd", "emergency", "rescue", "atc"
 ]
 
-# যেসব শব্দ থাকলে (যেমন: মিউজিক, পডকাস্ট, নিউজ) বাদ দেওয়া হবে
+# মিউজিক বা সাধারণ রেডিও বাদ দেওয়ার ফিল্টার
 EXCLUDE_KEYWORDS = [
-    "music", "hits", "fm", "rock", "pop", "jazz", "hip hop", "rap", 
-    "country music", "news", "talk", "sports", "podcast", "comedy", "oldies"
+    "music", "hits", "rock", "pop", "jazz", "hip hop", "rap",
+    "country music", "sports", "podcast", "comedy", "oldies", "gospel", "christian"
 ]
 
-US_MAJOR_CITIES = [
-    "New York", "NYPD", "Los Angeles", "LAPD", "Chicago", "Houston", "Phoenix",
-    "Philadelphia", "San Antonio", "San Diego", "Dallas", "San Jose", "Austin",
-    "Jacksonville", "Fort Worth", "Columbus", "Charlotte", "San Francisco",
-    "Indianapolis", "Seattle", "Denver", "Washington", "Boston", "El Paso",
-    "Nashville", "Detroit", "Oklahoma City", "Portland", "Las Vegas", "Memphis",
-    "Louisville", "Baltimore", "Milwaukee", "Albuquerque", "Tucson", "Fresno",
-    "Sacramento", "Kansas City", "Atlanta", "Miami", "Oakland", "Minneapolis",
-    "Cleveland", "Tampa", "St. Louis", "Pittsburgh", "Cincinnati", "Orlando",
-    "Des Moines", "Buffalo", "Springfield", "South Bend"
-]
+def normalize_state(raw_state, station_name):
+    # ১. API-তে দেওয়া state চেক করা
+    clean = raw_state.strip()
+    for abbr, full_name in US_STATES.items():
+        if clean.lower() == full_name.lower() or clean.upper() == abbr:
+            return full_name
+            
+    # ২. যদি API-তে state না থাকে, তবে স্টেশনের নামের ভেতর থেকে স্টেট খোঁজা
+    for abbr, full_name in US_STATES.items():
+        if re.search(rf'\b{re.escape(full_name)}\b', station_name, re.IGNORECASE):
+            return full_name
+        # নামের শেষে বা কমা দিয়ে ", TX" বা "(CA)" থাকলে ধরা
+        if re.search(rf'(?:,|\(|\s-\s|\s){abbr}(?:\)|\s|$)', station_name):
+            return full_name
+            
+    return "Other / National"
 
 def is_valid_scanner(name, tags):
     combined = f"{name} {tags}".lower()
-    # মিউজিক বা নিউজ চ্যানেল বাদ দেওয়া
     for bad in EXCLUDE_KEYWORDS:
         if re.search(rf'\b{re.escape(bad)}\b', combined):
             return False
-    # আসল পুলিশ/ডিসপ্যাচ শব্দ আছে কি না চেক করা
     for good in INCLUDE_KEYWORDS:
         if re.search(rf'\b{re.escape(good)}\b', combined):
             return True
     return False
 
-def extract_location_subtitle(name, state):
-    # County নাম থাকলে বের করা (যেমন: "Polk County, Iowa")
+def extract_subtitle(name, state):
     county_match = re.search(r'([A-Za-z\s]+County)', name, re.IGNORECASE)
     if county_match:
         county = county_match.group(1).strip().title()
-        return f"{county}, {state}" if state != "United States" else county
-    
-    # শহরের নাম থাকলে বের করা
-    for city in US_MAJOR_CITIES:
-        if city.lower() in name.lower():
-            clean_city = "New York" if city == "NYPD" else ("Los Angeles" if city == "LAPD" else city)
-            return f"{clean_city}, {state}" if state != "United States" else clean_city
-            
+        return f"{county}, {state}" if state != "Other / National" else county
     return state
+
+# জেনারেল সার্চ + প্রতিটি স্টেটের নাম ধরে আলাদা সার্চ যাতে কোনো স্টেট বাদ না পড়ে
+QUERIES = [
+    {"countrycode": "US", "tag": "scanner", "hidebroken": "true", "limit": "500"},
+    {"countrycode": "US", "tag": "police", "hidebroken": "true", "limit": "500"},
+    {"countrycode": "US", "name": "police", "hidebroken": "true", "limit": "500"},
+    {"countrycode": "US", "name": "sheriff", "hidebroken": "true", "limit": "500"},
+    {"countrycode": "US", "name": "dispatch", "hidebroken": "true", "limit": "500"},
+    {"countrycode": "US", "name": "fire", "hidebroken": "true", "limit": "500"}
+]
+
+# সব ৫০টি স্টেটের জন্য আলাদা স্ক্যানার সার্চ যোগ করা
+for state_name in US_STATES.values():
+    QUERIES.append({"countrycode": "US", "state": state_name, "tag": "scanner", "hidebroken": "true", "limit": "100"})
+    QUERIES.append({"countrycode": "US", "state": state_name, "name": "police", "hidebroken": "true", "limit": "100"})
 
 headers = {"User-Agent": "USPoliceScannerApp/1.0"}
 stations_dict = {}
@@ -88,30 +103,30 @@ for params in QUERIES:
                     station_id = item.get("stationuuid")
                     stream_url = item.get("url_resolved") or item.get("url")
                     name = item.get("name", "").strip()
-                    state = item.get("state", "").strip() or "United States"
+                    raw_state = item.get("state", "")
                     tags = item.get("tags", "")
                     votes = item.get("votes", 0)
                     
                     if station_id and stream_url and name and is_valid_scanner(name, tags):
-                        subtitle = extract_location_subtitle(name, state)
+                        final_state = normalize_state(raw_state, name)
+                        subtitle = extract_subtitle(name, final_state)
                         stations_dict[station_id] = {
                             "id": station_id,
                             "name": name,
-                            "state": state,
-                            "city": subtitle, # যেমন: "Wayne County, Michigan" বা "Chicago, Illinois"
+                            "state": final_state,
+                            "city": subtitle,
                             "tags": tags,
-                            "listeners": votes, # জনপ্রিয়তা অনুযায়ী সাজানোর জন্য
+                            "listeners": votes,
                             "streamUrl": stream_url,
                             "isLive": True
                         }
                 break
         except Exception as e:
-            print(f"Host {host} failed: {e}")
+            continue
 
-# জনপ্রিয়তা (listeners/votes) অনুযায়ী উপরে রাখা হচ্ছে (আপনার স্ক্রিনশটের 'Popular' ট্যাবের মতো)
-stations_list = sorted(stations_dict.values(), key=lambda x: (-x["listeners"], x["name"]))
+stations_list = sorted(stations_dict.values(), key=lambda x: (-x["listeners"], x["state"], x["name"]))
 
 with open("stations.json", "w", encoding="utf-8") as f:
     json.dump(stations_list, f, indent=2, ensure_ascii=False)
 
-print(f"Total clean police/scanner stations saved: {len(stations_list)}")
+print(f"Total US stations saved across all states: {len(stations_list)}")
