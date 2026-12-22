@@ -4,6 +4,8 @@
     "name": "SomaFM SF 10-33 (128k MP3)",
     "state": "California",
     "city": "California",
+    "tags": "ambient,experimental,fire scanner,live,mix",
+    "listeners": 518,
     "streamUrl": "https://ice6.somafm.com/sf1033-128-mp3",
     "isLive": true
   },
@@ -12,6 +14,8 @@
     "name": "SomaFM SF Police Scanner",
     "state": "California",
     "city": "California",
+    "tags": "police scanner",
+    "listeners": 139,
     "streamUrl": "https://ice2.somafm.com/scanner-128-mp3",
     "isLive": true
   },
@@ -19,7 +23,9 @@
     "id": "15df1c87-b96e-4496-99ed-6513bb9ceacc",
     "name": "Travis County Police",
     "state": "United States",
-    "city": "United States",
+    "city": "Travis County",
+    "tags": "austin,police,travis county",
+    "listeners": 128,
     "streamUrl": "http://audio1.radioreference.com/907330774",
     "isLive": true
   },
@@ -27,7 +33,9 @@
     "id": "1d606eda-3658-4bc5-8ffa-764ac94ce24f",
     "name": "TrunkRelay.org - Flagler County FL Fire & EMS P25 Scanner",
     "state": "Florida",
-    "city": "Florida",
+    "city": "Flagler County, Florida",
+    "tags": "dispatch,ems,fire,flagler,florida,p25,public safety,scanner",
+    "listeners": 0,
     "streamUrl": "https://trunkrelay.org/stream/flagler-county-fl.mp3",
     "isLive": true
   },
@@ -36,6 +44,8 @@
     "name": "TrunkRelay.org - Florida Fire & EMS P25 Dispatch (Ad-Free AI Transcripts)",
     "state": "Florida",
     "city": "Florida",
+    "tags": "ad-free,dispatch,ems,fire,florida,p25,public safety,scanner",
+    "listeners": 0,
     "streamUrl": "https://trunkrelay.org/stream/florida-fire-ems.mp3",
     "isLive": true
   },
@@ -43,7 +53,9 @@
     "id": "eac8609e-57ab-4184-971c-01b2626e5218",
     "name": "TrunkRelay.org - St. Johns County FL Fire Rescue P25 Scanner",
     "state": "Florida",
-    "city": "Florida",
+    "city": "Johns County, Florida",
+    "tags": "ems,fire,florida,p25,public safety,scanner,st augustine,st johns",
+    "listeners": 0,
     "streamUrl": "https://trunkrelay.org/stream/st-johns-county-fl.mp3",
     "isLive": true
   },
@@ -51,7 +63,9 @@
     "id": "c56cf59c-31f9-49c3-af77-bf10489d1376",
     "name": "TrunkRelay.org - Volusia County FL Fire Rescue VHF 154.340 Scanner",
     "state": "Florida",
-    "city": "Florida",
+    "city": "Volusia County, Florida",
+    "tags": "daytona beach,ems,fire,florida,public safety,scanner,vhf,volusia",
+    "listeners": 0,
     "streamUrl": "https://trunkrelay.org/stream/volusia-county-fl.mp3",
     "isLive": true
   }
