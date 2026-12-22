@@ -40,16 +40,6 @@
     "isLive": true
   },
   {
-    "id": "abdea7ba-43df-4ee8-bff8-9170c5755840",
-    "name": "SuperTalk Pike County",
-    "state": "USA / National",
-    "city": "Supertalk Pike County",
-    "tags": "",
-    "listeners": 19,
-    "streamUrl": "https://live.amperwave.net/manifest/telesouth-wmpkfmaac-imc1",
-    "isLive": true
-  },
-  {
     "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
     "name": "Bay County Scanner",
     "state": "USA / National",
@@ -67,6 +57,356 @@
     "tags": "",
     "listeners": 17,
     "streamUrl": "http://shoutingfire-ice.streamguys1.com/live-aac",
+    "isLive": true
+  },
+  {
+    "id": "e8a924ea5aac7779114877efb512956d",
+    "name": "38 LSB From Phoenix, AZ (CB RADIO)",
+    "state": "Arizona",
+    "city": "Arizona",
+    "tags": "Live Scanner Arizona Emergency CB Radio Phoenix",
+    "listeners": 10,
+    "streamUrl": "http://icecast.brickcamp.biz:8097/38-lsb",
+    "isLive": true
+  },
+  {
+    "id": "eafc329352d189d836f62e5060280091",
+    "name": "145.280 CA Repeater",
+    "state": "California",
+    "city": "California",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://radio.mnenergy.net:8000/CA280",
+    "isLive": true
+  },
+  {
+    "id": "23196437aadf7866025104a499b657f9",
+    "name": "Baltimore City Fire",
+    "state": "Maryland",
+    "city": "Maryland",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/baltimorefire",
+    "isLive": true
+  },
+  {
+    "id": "ab696b2d5965b767de130398dd2f9e32",
+    "name": "44F911-VHF - Lapeer County Michigan, Fire Dispatch 151.1300 - moses.bz",
+    "state": "Michigan",
+    "city": "Lapeer County, Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://audio.moses.bz:80/44f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "d9b5fdb4eda63947b0ff89fe603745d1",
+    "name": "76F911-VHF - Sanilac County Michigan, Fire Dispatch 151.01000 - moses.bz",
+    "state": "Michigan",
+    "city": "Sanilac County, Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://audio.moses.bz:80/76f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "64aa216e60f444b256650a77e865cc0a",
+    "name": "76P911-VHF - Sanilac County Michigan, Police Dispatch 155.53500 - moses.bz",
+    "state": "Michigan",
+    "city": "Sanilac County, Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://audio.moses.bz:80/76p911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "9322792ecd61e1fa614941e0e3e3931d",
+    "name": "78F911-VHF - Shiawassee County Michigan, Fire Dispatch 154.3550 - moses.bz",
+    "state": "Michigan",
+    "city": "Shiawassee County, Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://audio.moses.bz:80/78f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "166a80ee872c9f31594df41b13e7bbe8",
+    "name": "Detroit Fire",
+    "state": "Michigan",
+    "city": "Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/detroitfire",
+    "isLive": true
+  },
+  {
+    "id": "6d5e4a0c94a2831d9a3901d0e245a780",
+    "name": "North Brunswick NJ Public Safety (Stereo)",
+    "state": "New Jersey",
+    "city": "New Jersey",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.kb2ear.net:8000/nobruns.mp3",
+    "isLive": true
+  },
+  {
+    "id": "2310b71c91e8ef715297004e16479926",
+    "name": "South Brunswick NJ Public Safety (Mono)",
+    "state": "New Jersey",
+    "city": "New Jersey",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.kb2ear.net:8000/sobruns-mono.mp3",
+    "isLive": true
+  },
+  {
+    "id": "5d60758e73903556da22bdc272cc0f92",
+    "name": "South Brunswick NJ Public Safety (Stereo)",
+    "state": "New Jersey",
+    "city": "New Jersey",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.kb2ear.net:8000/sobruns.mp3",
+    "isLive": true
+  },
+  {
+    "id": "799f31bbf946d6446c874fa27d19efca",
+    "name": "Charlotte Fire",
+    "state": "North Carolina",
+    "city": "North Carolina",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/charlotte",
+    "isLive": true
+  },
+  {
+    "id": "a70e77d33fcaf2aa016bfbbe7e1df4fb",
+    "name": "146.88 MHz WB8CRS CFMC Repeater & Weather Amateur Radio Network - Cincinnati, Ohio",
+    "state": "Ohio",
+    "city": "Ohio",
+    "tags": "scanner amateur ham weather talk",
+    "listeners": 10,
+    "streamUrl": "http://audio.warn.org:8000/warn",
+    "isLive": true
+  },
+  {
+    "id": "d5b493abfbbe02c2354cdc334f5b6289",
+    "name": "/fire",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Public Safety",
+    "listeners": 10,
+    "streamUrl": "http://us5.internet-radio.com:8034/fire",
+    "isLive": true
+  },
+  {
+    "id": "c2ecce71bcdee82602886f6216a0fbc1",
+    "name": "393F911-VHF Fenton City VHF",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://audio.moses.bz:80/393f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "7c452d8b1804d7633ea5a9b3407c66cc",
+    "name": "Ascenion Fire",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/ascension",
+    "isLive": true
+  },
+  {
+    "id": "b53b71ccdc3ff46bf5ab1e7fab321222",
+    "name": "Cinci FD",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/cincifd",
+    "isLive": true
+  },
+  {
+    "id": "5ef048a5428e86319fd4b8643c5d14e7",
+    "name": "Columbia/Montour PennDOT & Public Works",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://stream.ColumbiaScanner.org:80/penndot-pw",
+    "isLive": true
+  },
+  {
+    "id": "53921907e2b50d3f9761bc16cb088fec",
+    "name": "Cops and Robbers: Police Procedural OTR KOTR",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Old Time Radio OTR holiday",
+    "listeners": 10,
+    "streamUrl": "https://stream.kf7k.com/listen/cops/radio.mp3",
+    "isLive": true
+  },
+  {
+    "id": "6bfced6534b314f3e03dc93b4989d680",
+    "name": "East BAton Rouge",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/batonrouge",
+    "isLive": true
+  },
+  {
+    "id": "252de72b86741f48c62821ceaeb40cd5",
+    "name": "East Central Emergency Network Fire and EMS [ColumbiaScanner.org]",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://stream.ColumbiaScanner.org:80/ecen-fireems",
+    "isLive": true
+  },
+  {
+    "id": "b2b5cd3b690f0993e61e744f31863a3d",
+    "name": "Erie Dispatch",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/eriedisp",
+    "isLive": true
+  },
+  {
+    "id": "c89c3355e45e5ac1e55c88b228a4132e",
+    "name": "Erie Tac 1 and 2",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/erietac",
+    "isLive": true
+  },
+  {
+    "id": "c3ec4502aef6874a7e787254e29e4bb5",
+    "name": "Everything Columbia County",
+    "state": "USA / National",
+    "city": "Everything Columbia County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://stream.ColumbiaScanner.org:80/everything",
+    "isLive": true
+  },
+  {
+    "id": "665d5ae1920f41266fd91e13d051f988",
+    "name": "HSPD",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://cast.wizworks.net:8000/hspd",
+    "isLive": true
+  },
+  {
+    "id": "5cb5c4a0b5c138714f696b40dfeec082",
+    "name": "HSTN",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://cast.wizworks.net:8000/hstn",
+    "isLive": true
+  },
+  {
+    "id": "bad726ccd9579fe13289f6040b8f3b3b",
+    "name": "Hamilton County Fire",
+    "state": "USA / National",
+    "city": "Hamilton County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/hamiltonfd",
+    "isLive": true
+  },
+  {
+    "id": "5df8631c9dc49c0ee408b5442876d538",
+    "name": "Louisville Fire",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/louisvillefire",
+    "isLive": true
+  },
+  {
+    "id": "812cd0578beb08c110e8299867c46c10",
+    "name": "Monroe County Fire Service Talkgroups",
+    "state": "USA / National",
+    "city": "Monroe County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.wren.digital:8000/MonroeCountyFire",
+    "isLive": true
+  },
+  {
+    "id": "68e73a3fb3fc0c502539ba30d97e1903",
+    "name": "Monroe Public Safety",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.kb2ear.net:8000/monroe.mp3",
+    "isLive": true
+  },
+  {
+    "id": "6c5e16a5559e85c3ac4575643a7a02c6",
+    "name": "Okecie Airport Warsaw Poland",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "ATC",
+    "listeners": 10,
+    "streamUrl": "http://s20.reliastream.com:18100/okecieweb",
+    "isLive": true
+  },
+  {
+    "id": "ce2490888cde3bcc790f6d63040d1001",
+    "name": "Plainsboro Public Saftey",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.kb2ear.net:8000/plainsboro.mp3",
+    "isLive": true
+  },
+  {
+    "id": "e269fcc20d2cc93084b6d7856acd9475",
+    "name": "Putten local scanner",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://mscp2.live-streams.nl:8220/scannerptn",
+    "isLive": true
+  },
+  {
+    "id": "173e282344437267f4da181d910ea2d6",
+    "name": "Pyrzowice ATC Katowie Airport",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "various",
+    "listeners": 10,
+    "streamUrl": "http://s20.reliastream.com:18132/pyrzowiceweb",
+    "isLive": true
+  },
+  {
+    "id": "9182f006e1e8c0c3d3e0a5d3a35ebb5e",
+    "name": "We Are Danvers - DPD Scanner",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://3f3a2680.edge.cloudrad.io:10088/live",
     "isLive": true
   },
   {
@@ -90,392 +430,12 @@
     "isLive": true
   },
   {
-    "id": "e8a924ea5aac7779114877efb512956d",
-    "name": "38 LSB From Phoenix, AZ (CB RADIO)",
-    "state": "Arizona",
-    "city": "Arizona",
-    "tags": "Live Scanner Arizona Emergency CB Radio Phoenix",
-    "listeners": 1,
-    "streamUrl": "http://icecast.brickcamp.biz:8097/38-lsb",
-    "isLive": true
-  },
-  {
-    "id": "eafc329352d189d836f62e5060280091",
-    "name": "145.280 CA Repeater",
-    "state": "California",
-    "city": "California",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://radio.mnenergy.net:8000/CA280",
-    "isLive": true
-  },
-  {
-    "id": "23196437aadf7866025104a499b657f9",
-    "name": "Baltimore City Fire",
-    "state": "Maryland",
-    "city": "Maryland",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://52.73.63.36:8000/baltimorefire",
-    "isLive": true
-  },
-  {
-    "id": "ab696b2d5965b767de130398dd2f9e32",
-    "name": "44F911-VHF - Lapeer County Michigan, Fire Dispatch 151.1300 - moses.bz",
-    "state": "Michigan",
-    "city": "Lapeer County, Michigan",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://audio.moses.bz:80/44f911-vhf",
-    "isLive": true
-  },
-  {
-    "id": "d9b5fdb4eda63947b0ff89fe603745d1",
-    "name": "76F911-VHF - Sanilac County Michigan, Fire Dispatch 151.01000 - moses.bz",
-    "state": "Michigan",
-    "city": "Sanilac County, Michigan",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://audio.moses.bz:80/76f911-vhf",
-    "isLive": true
-  },
-  {
-    "id": "64aa216e60f444b256650a77e865cc0a",
-    "name": "76P911-VHF - Sanilac County Michigan, Police Dispatch 155.53500 - moses.bz",
-    "state": "Michigan",
-    "city": "Sanilac County, Michigan",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://audio.moses.bz:80/76p911-vhf",
-    "isLive": true
-  },
-  {
-    "id": "9322792ecd61e1fa614941e0e3e3931d",
-    "name": "78F911-VHF - Shiawassee County Michigan, Fire Dispatch 154.3550 - moses.bz",
-    "state": "Michigan",
-    "city": "Shiawassee County, Michigan",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://audio.moses.bz:80/78f911-vhf",
-    "isLive": true
-  },
-  {
-    "id": "166a80ee872c9f31594df41b13e7bbe8",
-    "name": "Detroit Fire",
-    "state": "Michigan",
-    "city": "Michigan",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://52.73.63.36:8000/detroitfire",
-    "isLive": true
-  },
-  {
-    "id": "6d5e4a0c94a2831d9a3901d0e245a780",
-    "name": "North Brunswick NJ Public Safety (Stereo)",
-    "state": "New Jersey",
-    "city": "New Jersey",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://icecast.kb2ear.net:8000/nobruns.mp3",
-    "isLive": true
-  },
-  {
-    "id": "2310b71c91e8ef715297004e16479926",
-    "name": "South Brunswick NJ Public Safety (Mono)",
-    "state": "New Jersey",
-    "city": "New Jersey",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://icecast.kb2ear.net:8000/sobruns-mono.mp3",
-    "isLive": true
-  },
-  {
-    "id": "5d60758e73903556da22bdc272cc0f92",
-    "name": "South Brunswick NJ Public Safety (Stereo)",
-    "state": "New Jersey",
-    "city": "New Jersey",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://icecast.kb2ear.net:8000/sobruns.mp3",
-    "isLive": true
-  },
-  {
-    "id": "799f31bbf946d6446c874fa27d19efca",
-    "name": "Charlotte Fire",
-    "state": "North Carolina",
-    "city": "North Carolina",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://52.73.63.36:8000/charlotte",
-    "isLive": true
-  },
-  {
-    "id": "a70e77d33fcaf2aa016bfbbe7e1df4fb",
-    "name": "146.88 MHz WB8CRS CFMC Repeater & Weather Amateur Radio Network - Cincinnati, Ohio",
-    "state": "Ohio",
-    "city": "Ohio",
-    "tags": "scanner amateur ham weather talk",
-    "listeners": 1,
-    "streamUrl": "http://audio.warn.org:8000/warn",
-    "isLive": true
-  },
-  {
-    "id": "6310cd60-95c2-4b4e-8485-c36a781de5b1",
-    "name": "ZT Dispatch 7500 Repeater Scanner",
-    "state": "Pennsylvania",
-    "city": "Pennsylvania",
-    "tags": "ham radio,volunteer",
-    "listeners": 1,
-    "streamUrl": "http://philipiptv.freeddns.org:8082/ZTSCANNER",
-    "isLive": true
-  },
-  {
-    "id": "d5b493abfbbe02c2354cdc334f5b6289",
-    "name": "/fire",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Public Safety",
-    "listeners": 1,
-    "streamUrl": "http://us5.internet-radio.com:8034/fire",
-    "isLive": true
-  },
-  {
-    "id": "c2ecce71bcdee82602886f6216a0fbc1",
-    "name": "393F911-VHF Fenton City VHF",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://audio.moses.bz:80/393f911-vhf",
-    "isLive": true
-  },
-  {
-    "id": "6d5bcb05497390797183c38e54cf8540",
-    "name": "Albany County Volunteer Fire Services",
-    "state": "USA / National",
-    "city": "Albany County",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://icecast.wren.digital:8000/AlbanyCountyFire",
-    "isLive": true
-  },
-  {
-    "id": "7c452d8b1804d7633ea5a9b3407c66cc",
-    "name": "Ascenion Fire",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://52.73.63.36:8000/ascension",
-    "isLive": true
-  },
-  {
-    "id": "b53b71ccdc3ff46bf5ab1e7fab321222",
-    "name": "Cinci FD",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://52.73.63.36:8000/cincifd",
-    "isLive": true
-  },
-  {
-    "id": "5ef048a5428e86319fd4b8643c5d14e7",
-    "name": "Columbia/Montour PennDOT & Public Works",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://stream.ColumbiaScanner.org:80/penndot-pw",
-    "isLive": true
-  },
-  {
-    "id": "53921907e2b50d3f9761bc16cb088fec",
-    "name": "Cops and Robbers: Police Procedural OTR KOTR",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Old Time Radio OTR holiday",
-    "listeners": 1,
-    "streamUrl": "https://stream.kf7k.com/listen/cops/radio.mp3",
-    "isLive": true
-  },
-  {
-    "id": "6bfced6534b314f3e03dc93b4989d680",
-    "name": "East BAton Rouge",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://52.73.63.36:8000/batonrouge",
-    "isLive": true
-  },
-  {
-    "id": "252de72b86741f48c62821ceaeb40cd5",
-    "name": "East Central Emergency Network Fire and EMS [ColumbiaScanner.org]",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://stream.ColumbiaScanner.org:80/ecen-fireems",
-    "isLive": true
-  },
-  {
-    "id": "b2b5cd3b690f0993e61e744f31863a3d",
-    "name": "Erie Dispatch",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://52.73.63.36:8000/eriedisp",
-    "isLive": true
-  },
-  {
-    "id": "c89c3355e45e5ac1e55c88b228a4132e",
-    "name": "Erie Tac 1 and 2",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://52.73.63.36:8000/erietac",
-    "isLive": true
-  },
-  {
-    "id": "c3ec4502aef6874a7e787254e29e4bb5",
-    "name": "Everything Columbia County",
-    "state": "USA / National",
-    "city": "Everything Columbia County",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://stream.ColumbiaScanner.org:80/everything",
-    "isLive": true
-  },
-  {
-    "id": "665d5ae1920f41266fd91e13d051f988",
-    "name": "HSPD",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://cast.wizworks.net:8000/hspd",
-    "isLive": true
-  },
-  {
-    "id": "5cb5c4a0b5c138714f696b40dfeec082",
-    "name": "HSTN",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://cast.wizworks.net:8000/hstn",
-    "isLive": true
-  },
-  {
-    "id": "bad726ccd9579fe13289f6040b8f3b3b",
-    "name": "Hamilton County Fire",
-    "state": "USA / National",
-    "city": "Hamilton County",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://52.73.63.36:8000/hamiltonfd",
-    "isLive": true
-  },
-  {
-    "id": "335ba82cc1e88b62019181374e7e8212",
-    "name": "LK County Radio",
-    "state": "USA / National",
-    "city": "Lk County",
-    "tags": "Various",
-    "listeners": 1,
-    "streamUrl": "https://halo.streamerr.co/listen/lkcountyradio/mobile.mp3",
-    "isLive": true
-  },
-  {
-    "id": "5df8631c9dc49c0ee408b5442876d538",
-    "name": "Louisville Fire",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://52.73.63.36:8000/louisvillefire",
-    "isLive": true
-  },
-  {
-    "id": "812cd0578beb08c110e8299867c46c10",
-    "name": "Monroe County Fire Service Talkgroups",
-    "state": "USA / National",
-    "city": "Monroe County",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://icecast.wren.digital:8000/MonroeCountyFire",
-    "isLive": true
-  },
-  {
-    "id": "68e73a3fb3fc0c502539ba30d97e1903",
-    "name": "Monroe Public Safety",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://icecast.kb2ear.net:8000/monroe.mp3",
-    "isLive": true
-  },
-  {
-    "id": "6c5e16a5559e85c3ac4575643a7a02c6",
-    "name": "Okecie Airport Warsaw Poland",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "ATC",
-    "listeners": 1,
-    "streamUrl": "http://s20.reliastream.com:18100/okecieweb",
-    "isLive": true
-  },
-  {
-    "id": "ce2490888cde3bcc790f6d63040d1001",
-    "name": "Plainsboro Public Saftey",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://icecast.kb2ear.net:8000/plainsboro.mp3",
-    "isLive": true
-  },
-  {
-    "id": "e269fcc20d2cc93084b6d7856acd9475",
-    "name": "Putten local scanner",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://mscp2.live-streams.nl:8220/scannerptn",
-    "isLive": true
-  },
-  {
-    "id": "173e282344437267f4da181d910ea2d6",
-    "name": "Pyrzowice ATC Katowie Airport",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "various",
-    "listeners": 1,
-    "streamUrl": "http://s20.reliastream.com:18132/pyrzowiceweb",
-    "isLive": true
-  },
-  {
-    "id": "9182f006e1e8c0c3d3e0a5d3a35ebb5e",
-    "name": "We Are Danvers - DPD Scanner",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 1,
-    "streamUrl": "http://3f3a2680.edge.cloudrad.io:10088/live",
-    "isLive": true
-  },
-  {
     "id": "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
     "name": "San Mateo Fire Dispatch Control 1",
     "state": "California",
     "city": "California",
     "tags": "ca,california,united states,usa",
-    "listeners": 0,
+    "listeners": 1,
     "streamUrl": "https://cast1.sql2.smrn.com/7401/",
     "isLive": true
   },
@@ -485,7 +445,7 @@
     "state": "Florida",
     "city": "Florida",
     "tags": "florida,usa",
-    "listeners": 0,
+    "listeners": 1,
     "streamUrl": "https://audio.livecastnet.com:1555/stream",
     "isLive": true
   },
@@ -495,7 +455,7 @@
     "state": "Florida",
     "city": "Flagler County, Florida",
     "tags": "dispatch,ems,fire,flagler,florida,p25,public safety,scanner",
-    "listeners": 0,
+    "listeners": 1,
     "streamUrl": "https://trunkrelay.org/stream/flagler-county-fl.mp3",
     "isLive": true
   },
@@ -505,7 +465,7 @@
     "state": "Florida",
     "city": "Florida",
     "tags": "ad-free,dispatch,ems,fire,florida,p25,public safety,scanner",
-    "listeners": 0,
+    "listeners": 1,
     "streamUrl": "https://trunkrelay.org/stream/florida-fire-ems.mp3",
     "isLive": true
   },
@@ -515,7 +475,7 @@
     "state": "Florida",
     "city": "Johns County, Florida",
     "tags": "ems,fire,florida,p25,public safety,scanner,st augustine,st johns",
-    "listeners": 0,
+    "listeners": 1,
     "streamUrl": "https://trunkrelay.org/stream/st-johns-county-fl.mp3",
     "isLive": true
   },
@@ -525,7 +485,7 @@
     "state": "Florida",
     "city": "Volusia County, Florida",
     "tags": "daytona beach,ems,fire,florida,public safety,scanner,vhf,volusia",
-    "listeners": 0,
+    "listeners": 1,
     "streamUrl": "https://trunkrelay.org/stream/volusia-county-fl.mp3",
     "isLive": true
   },
@@ -535,38 +495,8 @@
     "state": "Georgia",
     "city": "Georgia",
     "tags": "ga,georgia,united states,usa",
-    "listeners": 0,
+    "listeners": 1,
     "streamUrl": "https://stream.zeno.fm/eg4mh72ybfhvv",
-    "isLive": true
-  },
-  {
-    "id": "01086bcb-285f-4991-96d4-879584266337",
-    "name": "Fire Vibes Radio",
-    "state": "New York",
-    "city": "New York",
-    "tags": "new york,ny,united states,usa",
-    "listeners": 0,
-    "streamUrl": "https://firevibesradio1.radioca.st/",
-    "isLive": true
-  },
-  {
-    "id": "55d899ea-593d-455a-89f8-6cb7cb863a22",
-    "name": "Omega Fire Oregon Radio",
-    "state": "Oregon",
-    "city": "Oregon",
-    "tags": "or,oregon,united states,usa",
-    "listeners": 0,
-    "streamUrl": "https://stream.zeno.fm/723rnfg25k0uv",
-    "isLive": true
-  },
-  {
-    "id": "cd192b68-46ac-4fa2-9eda-73fc4d84c8e1",
-    "name": "Radio Uncîon 7 Fire Ministries",
-    "state": "Pennsylvania",
-    "city": "Pennsylvania",
-    "tags": "pa,pennsylvania,united states,usa",
-    "listeners": 0,
-    "streamUrl": "https://server.livestreamingcp.com:8016/stream",
     "isLive": true
   }
 ]
