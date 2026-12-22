@@ -2,8 +2,8 @@ name: Update Scanner Stations
 
 on:
   schedule:
-    - cron: '0 0 * * *' # প্রতিদিন রাত ১২টায় (UTC) অটোমেটিক চলবে
-  workflow_dispatch: # ম্যানুয়ালি রান করার বাটন দিবে
+    - cron: '*/15 * * * *' # প্রতি ১৫ মিনিট পরপর ২৪/৭ অটোমেটিক হেলথ-চেক চলবে
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -20,7 +20,7 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Run fetch script
+      - name: Run health-check and fetch script
         run: python fetch_stations.py
 
       - name: Commit and push updated JSON
@@ -28,4 +28,4 @@ jobs:
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action"
           git add stations.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update live stations" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update verified live stations" && git push)
