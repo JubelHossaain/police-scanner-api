@@ -1,5 +1,25 @@
 [
   {
+    "id": "9d6d9530-ce29-45f5-af50-8f052716544e",
+    "name": "SomaFM SF Police Scanner",
+    "state": "California",
+    "city": "California",
+    "tags": "police scanner",
+    "listeners": 139,
+    "streamUrl": "https://ice2.somafm.com/scanner-128-mp3",
+    "isLive": true
+  },
+  {
+    "id": "15df1c87-b96e-4496-99ed-6513bb9ceacc",
+    "name": "Travis County Police",
+    "state": "Other / National",
+    "city": "Travis County",
+    "tags": "austin,police,travis county",
+    "listeners": 128,
+    "streamUrl": "http://audio1.radioreference.com/907330774",
+    "isLive": true
+  },
+  {
     "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
     "name": "Bay County Scanner",
     "state": "Other / National",
@@ -10,6 +30,76 @@
     "isLive": true
   },
   {
+    "id": "ab696b2d5965b767de130398dd2f9e32",
+    "name": "44F911-VHF - Lapeer County Michigan, Fire Dispatch 151.1300 - moses.bz",
+    "state": "Michigan",
+    "city": "Lapeer County, Michigan",
+    "tags": "Scanner",
+    "listeners": 1,
+    "streamUrl": "http://audio.moses.bz:80/44f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "d9b5fdb4eda63947b0ff89fe603745d1",
+    "name": "76F911-VHF - Sanilac County Michigan, Fire Dispatch 151.01000 - moses.bz",
+    "state": "Michigan",
+    "city": "Sanilac County, Michigan",
+    "tags": "Scanner",
+    "listeners": 1,
+    "streamUrl": "http://audio.moses.bz:80/76f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "64aa216e60f444b256650a77e865cc0a",
+    "name": "76P911-VHF - Sanilac County Michigan, Police Dispatch 155.53500 - moses.bz",
+    "state": "Michigan",
+    "city": "Sanilac County, Michigan",
+    "tags": "Scanner",
+    "listeners": 1,
+    "streamUrl": "http://audio.moses.bz:80/76p911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "9322792ecd61e1fa614941e0e3e3931d",
+    "name": "78F911-VHF - Shiawassee County Michigan, Fire Dispatch 154.3550 - moses.bz",
+    "state": "Michigan",
+    "city": "Shiawassee County, Michigan",
+    "tags": "Scanner",
+    "listeners": 1,
+    "streamUrl": "http://audio.moses.bz:80/78f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "6d5e4a0c94a2831d9a3901d0e245a780",
+    "name": "North Brunswick NJ Public Safety (Stereo)",
+    "state": "New Jersey",
+    "city": "New Jersey",
+    "tags": "Scanner",
+    "listeners": 1,
+    "streamUrl": "http://icecast.kb2ear.net:8000/nobruns.mp3",
+    "isLive": true
+  },
+  {
+    "id": "2310b71c91e8ef715297004e16479926",
+    "name": "South Brunswick NJ Public Safety (Mono)",
+    "state": "New Jersey",
+    "city": "New Jersey",
+    "tags": "Scanner",
+    "listeners": 1,
+    "streamUrl": "http://icecast.kb2ear.net:8000/sobruns-mono.mp3",
+    "isLive": true
+  },
+  {
+    "id": "5d60758e73903556da22bdc272cc0f92",
+    "name": "South Brunswick NJ Public Safety (Stereo)",
+    "state": "New Jersey",
+    "city": "New Jersey",
+    "tags": "Scanner",
+    "listeners": 1,
+    "streamUrl": "http://icecast.kb2ear.net:8000/sobruns.mp3",
+    "isLive": true
+  },
+  {
     "id": "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
     "name": "San Mateo Fire Dispatch Control 1",
     "state": "California",
@@ -17,6 +107,46 @@
     "tags": "ca,california,united states,usa",
     "listeners": 0,
     "streamUrl": "https://cast1.sql2.smrn.com/7401/",
+    "isLive": true
+  },
+  {
+    "id": "1d606eda-3658-4bc5-8ffa-764ac94ce24f",
+    "name": "TrunkRelay.org - Flagler County FL Fire & EMS P25 Scanner",
+    "state": "Florida",
+    "city": "Flagler County, Florida",
+    "tags": "dispatch,ems,fire,flagler,florida,p25,public safety,scanner",
+    "listeners": 0,
+    "streamUrl": "https://trunkrelay.org/stream/flagler-county-fl.mp3",
+    "isLive": true
+  },
+  {
+    "id": "f74af9df-4ebb-47c5-be4c-8f422d8a4a1d",
+    "name": "TrunkRelay.org - Florida Fire & EMS P25 Dispatch (Ad-Free AI Transcripts)",
+    "state": "Florida",
+    "city": "Florida",
+    "tags": "ad-free,dispatch,ems,fire,florida,p25,public safety,scanner",
+    "listeners": 0,
+    "streamUrl": "https://trunkrelay.org/stream/florida-fire-ems.mp3",
+    "isLive": true
+  },
+  {
+    "id": "eac8609e-57ab-4184-971c-01b2626e5218",
+    "name": "TrunkRelay.org - St. Johns County FL Fire Rescue P25 Scanner",
+    "state": "Florida",
+    "city": "Johns County, Florida",
+    "tags": "ems,fire,florida,p25,public safety,scanner,st augustine,st johns",
+    "listeners": 0,
+    "streamUrl": "https://trunkrelay.org/stream/st-johns-county-fl.mp3",
+    "isLive": true
+  },
+  {
+    "id": "c56cf59c-31f9-49c3-af77-bf10489d1376",
+    "name": "TrunkRelay.org - Volusia County FL Fire Rescue VHF 154.340 Scanner",
+    "state": "Florida",
+    "city": "Volusia County, Florida",
+    "tags": "daytona beach,ems,fire,florida,public safety,scanner,vhf,volusia",
+    "listeners": 0,
+    "streamUrl": "https://trunkrelay.org/stream/volusia-county-fl.mp3",
     "isLive": true
   }
 ]
