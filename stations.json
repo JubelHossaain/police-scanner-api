@@ -150,6 +150,26 @@
     "isLive": true
   },
   {
+    "id": "6d5bcb05497390797183c38e54cf8540",
+    "name": "Albany County Volunteer Fire Services",
+    "state": "USA / National",
+    "city": "Albany County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.wren.digital:8000/AlbanyCountyFire",
+    "isLive": true
+  },
+  {
+    "id": "7c452d8b1804d7633ea5a9b3407c66cc",
+    "name": "Ascenion Fire",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/ascension",
+    "isLive": true
+  },
+  {
     "id": "b53b71ccdc3ff46bf5ab1e7fab321222",
     "name": "Cinci FD",
     "state": "USA / National",
@@ -267,6 +287,16 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://52.73.63.36:8000/louisvillefire",
+    "isLive": true
+  },
+  {
+    "id": "812cd0578beb08c110e8299867c46c10",
+    "name": "Monroe County Fire Service Talkgroups",
+    "state": "USA / National",
+    "city": "Monroe County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.wren.digital:8000/MonroeCountyFire",
     "isLive": true
   },
   {
@@ -467,36 +497,6 @@
     "tags": "pa,pennsylvania,united states,usa",
     "listeners": 1,
     "streamUrl": "https://server.livestreamingcp.com:8016/stream",
-    "isLive": true
-  },
-  {
-    "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
-    "name": "Bay County Scanner",
-    "state": "USA / National",
-    "city": "Bay County",
-    "tags": "",
-    "listeners": 1,
-    "streamUrl": "http://feeds.baycountyscanner.org:8010/scanner.mp3",
-    "isLive": true
-  },
-  {
-    "id": "2902b289-aa78-4177-bafe-51b80a186770",
-    "name": "Kamloops Fire Rescue Scanner",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "",
-    "listeners": 1,
-    "streamUrl": "http://icecast0.scanbc.com/kamloops",
-    "isLive": true
-  },
-  {
-    "id": "15df1c87-b96e-4496-99ed-6513bb9ceacc",
-    "name": "Travis County Police",
-    "state": "USA / National",
-    "city": "Travis County",
-    "tags": "austin,police,travis county",
-    "listeners": 1,
-    "streamUrl": "http://audio1.radioreference.com/907330774",
     "isLive": true
   }
 ]
