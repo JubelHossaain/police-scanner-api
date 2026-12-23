@@ -150,16 +150,6 @@
     "isLive": true
   },
   {
-    "id": "6d5bcb05497390797183c38e54cf8540",
-    "name": "Albany County Volunteer Fire Services",
-    "state": "USA / National",
-    "city": "Albany County",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://icecast.wren.digital:8000/AlbanyCountyFire",
-    "isLive": true
-  },
-  {
     "id": "7c452d8b1804d7633ea5a9b3407c66cc",
     "name": "Ascenion Fire",
     "state": "USA / National",
@@ -497,6 +487,16 @@
     "tags": "pa,pennsylvania,united states,usa",
     "listeners": 1,
     "streamUrl": "https://server.livestreamingcp.com:8016/stream",
+    "isLive": true
+  },
+  {
+    "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
+    "name": "Bay County Scanner",
+    "state": "USA / National",
+    "city": "Bay County",
+    "tags": "",
+    "listeners": 1,
+    "streamUrl": "http://feeds.baycountyscanner.org:8010/scanner.mp3",
     "isLive": true
   }
 ]
