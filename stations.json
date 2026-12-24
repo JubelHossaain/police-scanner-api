@@ -20,6 +20,16 @@
     "isLive": true
   },
   {
+    "id": "23196437aadf7866025104a499b657f9",
+    "name": "Baltimore City Fire",
+    "state": "Maryland",
+    "city": "Maryland",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/baltimorefire",
+    "isLive": true
+  },
+  {
     "id": "ab696b2d5965b767de130398dd2f9e32",
     "name": "44F911-VHF - Lapeer County Michigan, Fire Dispatch 151.1300 - moses.bz",
     "state": "Michigan",
@@ -180,16 +190,6 @@
     "isLive": true
   },
   {
-    "id": "3fd889ecd4ab3ff0414456eec9c84d6a",
-    "name": "Cops and Robbers: Police Procedural OTR KOTR",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Old Time Radio OTR holiday",
-    "listeners": 10,
-    "streamUrl": "https://streams.kf7k.com/listen/cops/radio.mp3",
-    "isLive": true
-  },
-  {
     "id": "6bfced6534b314f3e03dc93b4989d680",
     "name": "East BAton Rouge",
     "state": "USA / National",
@@ -230,6 +230,16 @@
     "isLive": true
   },
   {
+    "id": "c3ec4502aef6874a7e787254e29e4bb5",
+    "name": "Everything Columbia County",
+    "state": "USA / National",
+    "city": "Everything Columbia County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://stream.ColumbiaScanner.org:80/everything",
+    "isLive": true
+  },
+  {
     "id": "665d5ae1920f41266fd91e13d051f988",
     "name": "HSPD",
     "state": "USA / National",
@@ -267,16 +277,6 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://52.73.63.36:8000/louisvillefire",
-    "isLive": true
-  },
-  {
-    "id": "812cd0578beb08c110e8299867c46c10",
-    "name": "Monroe County Fire Service Talkgroups",
-    "state": "USA / National",
-    "city": "Monroe County",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://icecast.wren.digital:8000/MonroeCountyFire",
     "isLive": true
   },
   {
