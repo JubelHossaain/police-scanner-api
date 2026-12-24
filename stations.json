@@ -190,6 +190,16 @@
     "isLive": true
   },
   {
+    "id": "3fd889ecd4ab3ff0414456eec9c84d6a",
+    "name": "Cops and Robbers: Police Procedural OTR KOTR",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Old Time Radio OTR holiday",
+    "listeners": 10,
+    "streamUrl": "https://streams.kf7k.com/listen/cops/radio.mp3",
+    "isLive": true
+  },
+  {
     "id": "6bfced6534b314f3e03dc93b4989d680",
     "name": "East BAton Rouge",
     "state": "USA / National",
@@ -277,6 +287,16 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://52.73.63.36:8000/louisvillefire",
+    "isLive": true
+  },
+  {
+    "id": "812cd0578beb08c110e8299867c46c10",
+    "name": "Monroe County Fire Service Talkgroups",
+    "state": "USA / National",
+    "city": "Monroe County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.wren.digital:8000/MonroeCountyFire",
     "isLive": true
   },
   {
@@ -396,7 +416,7 @@
     "city": "California",
     "tags": "police scanner",
     "listeners": 1,
-    "streamUrl": "https://ice6.somafm.com/scanner-128-mp3",
+    "streamUrl": "https://ice2.somafm.com/scanner-128-mp3",
     "isLive": true
   },
   {
@@ -477,26 +497,6 @@
     "tags": "or,oregon,united states,usa",
     "listeners": 1,
     "streamUrl": "https://stream.zeno.fm/723rnfg25k0uv",
-    "isLive": true
-  },
-  {
-    "id": "cd192b68-46ac-4fa2-9eda-73fc4d84c8e1",
-    "name": "Radio Uncîon 7 Fire Ministries",
-    "state": "Pennsylvania",
-    "city": "Pennsylvania",
-    "tags": "pa,pennsylvania,united states,usa",
-    "listeners": 1,
-    "streamUrl": "https://server.livestreamingcp.com:8016/stream",
-    "isLive": true
-  },
-  {
-    "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
-    "name": "Bay County Scanner",
-    "state": "USA / National",
-    "city": "Bay County",
-    "tags": "",
-    "listeners": 1,
-    "streamUrl": "http://feeds.baycountyscanner.org:8010/scanner.mp3",
     "isLive": true
   }
 ]
