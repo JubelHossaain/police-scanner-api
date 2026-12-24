@@ -20,16 +20,6 @@
     "isLive": true
   },
   {
-    "id": "23196437aadf7866025104a499b657f9",
-    "name": "Baltimore City Fire",
-    "state": "Maryland",
-    "city": "Maryland",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://52.73.63.36:8000/baltimorefire",
-    "isLive": true
-  },
-  {
     "id": "ab696b2d5965b767de130398dd2f9e32",
     "name": "44F911-VHF - Lapeer County Michigan, Fire Dispatch 151.1300 - moses.bz",
     "state": "Michigan",
@@ -150,6 +140,16 @@
     "isLive": true
   },
   {
+    "id": "6d5bcb05497390797183c38e54cf8540",
+    "name": "Albany County Volunteer Fire Services",
+    "state": "USA / National",
+    "city": "Albany County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.wren.digital:8000/AlbanyCountyFire",
+    "isLive": true
+  },
+  {
     "id": "7c452d8b1804d7633ea5a9b3407c66cc",
     "name": "Ascenion Fire",
     "state": "USA / National",
@@ -227,16 +227,6 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://52.73.63.36:8000/erietac",
-    "isLive": true
-  },
-  {
-    "id": "c3ec4502aef6874a7e787254e29e4bb5",
-    "name": "Everything Columbia County",
-    "state": "USA / National",
-    "city": "Everything Columbia County",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://stream.ColumbiaScanner.org:80/everything",
     "isLive": true
   },
   {
@@ -350,6 +340,16 @@
     "isLive": true
   },
   {
+    "id": "593c367d814c68e218275c0c0e82c896",
+    "name": "ap-la-batonrouge",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/ap-la-batonrouge",
+    "isLive": true
+  },
+  {
     "id": "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
     "name": "San Mateo Fire Dispatch Control 1",
     "state": "California",
@@ -386,7 +386,7 @@
     "city": "California",
     "tags": "ambient,experimental,fire scanner,live,mix",
     "listeners": 1,
-    "streamUrl": "https://ice6.somafm.com/sf1033-128-mp3",
+    "streamUrl": "https://ice2.somafm.com/sf1033-128-mp3",
     "isLive": true
   },
   {
