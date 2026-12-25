@@ -360,16 +360,6 @@
     "isLive": true
   },
   {
-    "id": "593c367d814c68e218275c0c0e82c896",
-    "name": "ap-la-batonrouge",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://52.73.63.36:8000/ap-la-batonrouge",
-    "isLive": true
-  },
-  {
     "id": "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
     "name": "San Mateo Fire Dispatch Control 1",
     "state": "California",
@@ -497,6 +487,16 @@
     "tags": "or,oregon,united states,usa",
     "listeners": 1,
     "streamUrl": "https://stream.zeno.fm/723rnfg25k0uv",
+    "isLive": true
+  },
+  {
+    "id": "cd192b68-46ac-4fa2-9eda-73fc4d84c8e1",
+    "name": "Radio Uncîon 7 Fire Ministries",
+    "state": "Pennsylvania",
+    "city": "Pennsylvania",
+    "tags": "",
+    "listeners": 1,
+    "streamUrl": "https://server.livestreamingcp.com:8016/stream",
     "isLive": true
   }
 ]
