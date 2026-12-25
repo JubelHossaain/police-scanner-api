@@ -270,6 +270,16 @@
     "isLive": true
   },
   {
+    "id": "812cd0578beb08c110e8299867c46c10",
+    "name": "Monroe County Fire Service Talkgroups",
+    "state": "USA / National",
+    "city": "Monroe County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.wren.digital:8000/MonroeCountyFire",
+    "isLive": true
+  },
+  {
     "id": "68e73a3fb3fc0c502539ba30d97e1903",
     "name": "Monroe Public Safety",
     "state": "USA / National",
@@ -320,6 +330,16 @@
     "isLive": true
   },
   {
+    "id": "4b9bb2a9a7b56844ab8e107ffee9706c",
+    "name": "St Louis Fire",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/stlouisfire",
+    "isLive": true
+  },
+  {
     "id": "9182f006e1e8c0c3d3e0a5d3a35ebb5e",
     "name": "We Are Danvers - DPD Scanner",
     "state": "USA / National",
@@ -330,21 +350,11 @@
     "isLive": true
   },
   {
-    "id": "593c367d814c68e218275c0c0e82c896",
-    "name": "ap-la-batonrouge",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://52.73.63.36:8000/ap-la-batonrouge",
-    "isLive": true
-  },
-  {
     "id": "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
     "name": "San Mateo Fire Dispatch Control 1",
     "state": "California",
     "city": "California",
-    "tags": "ca,california,united states,usa",
+    "tags": "",
     "listeners": 1,
     "streamUrl": "https://cast1.sql2.smrn.com/7401/",
     "isLive": true
@@ -394,7 +404,7 @@
     "name": "Holy Fire Radio",
     "state": "Florida",
     "city": "Florida",
-    "tags": "florida,usa",
+    "tags": "",
     "listeners": 1,
     "streamUrl": "https://audio.livecastnet.com:1555/stream",
     "isLive": true
@@ -404,7 +414,7 @@
     "name": "TrunkRelay.org - Flagler County FL Fire & EMS P25 Scanner",
     "state": "Florida",
     "city": "Flagler County, Florida",
-    "tags": "dispatch,ems,fire,flagler,florida,p25,public safety,scanner",
+    "tags": "dispatch,ems,fire,flagler,p25,public safety,scanner",
     "listeners": 1,
     "streamUrl": "https://trunkrelay.org/stream/flagler-county-fl.mp3",
     "isLive": true
@@ -414,7 +424,7 @@
     "name": "TrunkRelay.org - Florida Fire & EMS P25 Dispatch (Ad-Free AI Transcripts)",
     "state": "Florida",
     "city": "Florida",
-    "tags": "ad-free,dispatch,ems,fire,florida,p25,public safety,scanner",
+    "tags": "ad-free,dispatch,ems,fire,p25,public safety,scanner",
     "listeners": 1,
     "streamUrl": "https://trunkrelay.org/stream/florida-fire-ems.mp3",
     "isLive": true
@@ -424,7 +434,7 @@
     "name": "TrunkRelay.org - St. Johns County FL Fire Rescue P25 Scanner",
     "state": "Florida",
     "city": "Johns County, Florida",
-    "tags": "ems,fire,florida,p25,public safety,scanner,st augustine,st johns",
+    "tags": "ems,fire,p25,public safety,scanner,st augustine,st johns",
     "listeners": 1,
     "streamUrl": "https://trunkrelay.org/stream/st-johns-county-fl.mp3",
     "isLive": true
@@ -434,7 +444,7 @@
     "name": "TrunkRelay.org - Volusia County FL Fire Rescue VHF 154.340 Scanner",
     "state": "Florida",
     "city": "Volusia County, Florida",
-    "tags": "daytona beach,ems,fire,florida,public safety,scanner,vhf,volusia",
+    "tags": "daytona beach,ems,fire,public safety,scanner,vhf,volusia",
     "listeners": 1,
     "streamUrl": "https://trunkrelay.org/stream/volusia-county-fl.mp3",
     "isLive": true
@@ -487,16 +497,6 @@
     "tags": "",
     "listeners": 1,
     "streamUrl": "http://feeds.baycountyscanner.org:8010/scanner.mp3",
-    "isLive": true
-  },
-  {
-    "id": "2902b289-aa78-4177-bafe-51b80a186770",
-    "name": "Kamloops Fire Rescue Scanner",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "",
-    "listeners": 1,
-    "streamUrl": "http://icecast0.scanbc.com/kamloops",
     "isLive": true
   }
 ]
