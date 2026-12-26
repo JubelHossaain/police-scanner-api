@@ -20,6 +20,36 @@
     "isLive": true
   },
   {
+    "id": "ab696b2d5965b767de130398dd2f9e32",
+    "name": "44F911-VHF - Lapeer County Michigan, Fire Dispatch 151.1300 - moses.bz",
+    "state": "Michigan",
+    "city": "Lapeer County, Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://audio.moses.bz:80/44f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "d9b5fdb4eda63947b0ff89fe603745d1",
+    "name": "76F911-VHF - Sanilac County Michigan, Fire Dispatch 151.01000 - moses.bz",
+    "state": "Michigan",
+    "city": "Sanilac County, Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://audio.moses.bz:80/76f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "64aa216e60f444b256650a77e865cc0a",
+    "name": "76P911-VHF - Sanilac County Michigan, Police Dispatch 155.53500 - moses.bz",
+    "state": "Michigan",
+    "city": "Sanilac County, Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://audio.moses.bz:80/76p911-vhf",
+    "isLive": true
+  },
+  {
     "id": "9322792ecd61e1fa614941e0e3e3931d",
     "name": "78F911-VHF - Shiawassee County Michigan, Fire Dispatch 154.3550 - moses.bz",
     "state": "Michigan",
@@ -70,16 +100,6 @@
     "isLive": true
   },
   {
-    "id": "a70e77d33fcaf2aa016bfbbe7e1df4fb",
-    "name": "146.88 MHz WB8CRS CFMC Repeater & Weather Amateur Radio Network - Cincinnati, Ohio",
-    "state": "Ohio",
-    "city": "Ohio",
-    "tags": "scanner amateur ham weather talk",
-    "listeners": 10,
-    "streamUrl": "http://audio.warn.org:8000/warn",
-    "isLive": true
-  },
-  {
     "id": "d5b493abfbbe02c2354cdc334f5b6289",
     "name": "/fire",
     "state": "USA / National",
@@ -97,6 +117,16 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://audio.moses.bz:80/393f911-vhf",
+    "isLive": true
+  },
+  {
+    "id": "6d5bcb05497390797183c38e54cf8540",
+    "name": "Albany County Volunteer Fire Services",
+    "state": "USA / National",
+    "city": "Albany County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.wren.digital:8000/AlbanyCountyFire",
     "isLive": true
   },
   {
@@ -130,13 +160,13 @@
     "isLive": true
   },
   {
-    "id": "3fd889ecd4ab3ff0414456eec9c84d6a",
-    "name": "Cops and Robbers: Police Procedural OTR KOTR",
+    "id": "6bfced6534b314f3e03dc93b4989d680",
+    "name": "East BAton Rouge",
     "state": "USA / National",
     "city": "USA / National",
-    "tags": "Old Time Radio OTR holiday",
+    "tags": "Scanner",
     "listeners": 10,
-    "streamUrl": "https://streams.kf7k.com/listen/cops/radio.mp3",
+    "streamUrl": "http://52.73.63.36:8000/batonrouge",
     "isLive": true
   },
   {
@@ -207,6 +237,16 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://52.73.63.36:8000/hamiltonfd",
+    "isLive": true
+  },
+  {
+    "id": "5df8631c9dc49c0ee408b5442876d538",
+    "name": "Louisville Fire",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/louisvillefire",
     "isLive": true
   },
   {
@@ -326,7 +366,7 @@
     "city": "California",
     "tags": "ambient,experimental,fire scanner,live,mix",
     "listeners": 1,
-    "streamUrl": "https://ice4.somafm.com/sf1033-128-mp3",
+    "streamUrl": "https://ice6.somafm.com/sf1033-128-mp3",
     "isLive": true
   },
   {
@@ -457,16 +497,6 @@
     "tags": "austin,police,travis county",
     "listeners": 1,
     "streamUrl": "http://audio1.radioreference.com/907330774",
-    "isLive": true
-  },
-  {
-    "id": "5cbcf635-0f99-4b88-a7b1-14c6f19b202b",
-    "name": "Vashon Island Alerts 1650 AM - Vashon Island, Washington",
-    "state": "Washington",
-    "city": "Washington",
-    "tags": "emergency & public safety,information,local information",
-    "listeners": 1,
-    "streamUrl": "https://ice23.securenetsystems.net/VOV1650",
     "isLive": true
   }
 ]
