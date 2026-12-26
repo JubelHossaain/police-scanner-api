@@ -20,6 +20,16 @@
     "isLive": true
   },
   {
+    "id": "23196437aadf7866025104a499b657f9",
+    "name": "Baltimore City Fire",
+    "state": "Maryland",
+    "city": "Maryland",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/baltimorefire",
+    "isLive": true
+  },
+  {
     "id": "ab696b2d5965b767de130398dd2f9e32",
     "name": "44F911-VHF - Lapeer County Michigan, Fire Dispatch 151.1300 - moses.bz",
     "state": "Michigan",
@@ -60,6 +70,16 @@
     "isLive": true
   },
   {
+    "id": "166a80ee872c9f31594df41b13e7bbe8",
+    "name": "Detroit Fire",
+    "state": "Michigan",
+    "city": "Michigan",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/detroitfire",
+    "isLive": true
+  },
+  {
     "id": "6d5e4a0c94a2831d9a3901d0e245a780",
     "name": "North Brunswick NJ Public Safety (Stereo)",
     "state": "New Jersey",
@@ -97,6 +117,16 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://52.73.63.36:8000/charlotte",
+    "isLive": true
+  },
+  {
+    "id": "a70e77d33fcaf2aa016bfbbe7e1df4fb",
+    "name": "146.88 MHz WB8CRS CFMC Repeater & Weather Amateur Radio Network - Cincinnati, Ohio",
+    "state": "Ohio",
+    "city": "Ohio",
+    "tags": "scanner amateur ham weather talk",
+    "listeners": 10,
+    "streamUrl": "http://audio.warn.org:8000/warn",
     "isLive": true
   },
   {
@@ -157,6 +187,16 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://stream.ColumbiaScanner.org:80/penndot-pw",
+    "isLive": true
+  },
+  {
+    "id": "3fd889ecd4ab3ff0414456eec9c84d6a",
+    "name": "Cops and Robbers: Police Procedural OTR KOTR",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Old Time Radio OTR holiday",
+    "listeners": 10,
+    "streamUrl": "https://streams.kf7k.com/listen/cops/radio.mp3",
     "isLive": true
   },
   {
@@ -290,6 +330,16 @@
     "isLive": true
   },
   {
+    "id": "3a5462a679bb3b7b84ea1c9f4ee05abe",
+    "name": "Public Safety Network NSW",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://stream.sydneyradio.online:8000/live",
+    "isLive": true
+  },
+  {
     "id": "e269fcc20d2cc93084b6d7856acd9475",
     "name": "Putten local scanner",
     "state": "USA / National",
@@ -376,7 +426,7 @@
     "city": "California",
     "tags": "police scanner",
     "listeners": 1,
-    "streamUrl": "https://ice2.somafm.com/scanner-128-mp3",
+    "streamUrl": "https://ice6.somafm.com/scanner-128-mp3",
     "isLive": true
   },
   {
@@ -447,56 +497,6 @@
     "tags": "",
     "listeners": 1,
     "streamUrl": "https://firevibesradio1.radioca.st/",
-    "isLive": true
-  },
-  {
-    "id": "55d899ea-593d-455a-89f8-6cb7cb863a22",
-    "name": "Omega Fire Oregon Radio",
-    "state": "Oregon",
-    "city": "Oregon",
-    "tags": "or,oregon,united states,usa",
-    "listeners": 1,
-    "streamUrl": "https://stream.zeno.fm/723rnfg25k0uv",
-    "isLive": true
-  },
-  {
-    "id": "cd192b68-46ac-4fa2-9eda-73fc4d84c8e1",
-    "name": "Radio Uncîon 7 Fire Ministries",
-    "state": "Pennsylvania",
-    "city": "Pennsylvania",
-    "tags": "",
-    "listeners": 1,
-    "streamUrl": "https://server.livestreamingcp.com:8016/stream",
-    "isLive": true
-  },
-  {
-    "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
-    "name": "Bay County Scanner",
-    "state": "USA / National",
-    "city": "Bay County",
-    "tags": "",
-    "listeners": 1,
-    "streamUrl": "http://feeds.baycountyscanner.org:8010/scanner.mp3",
-    "isLive": true
-  },
-  {
-    "id": "2902b289-aa78-4177-bafe-51b80a186770",
-    "name": "Kamloops Fire Rescue Scanner",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "",
-    "listeners": 1,
-    "streamUrl": "http://icecast0.scanbc.com/kamloops",
-    "isLive": true
-  },
-  {
-    "id": "15df1c87-b96e-4496-99ed-6513bb9ceacc",
-    "name": "Travis County Police",
-    "state": "USA / National",
-    "city": "Travis County",
-    "tags": "austin,police,travis county",
-    "listeners": 1,
-    "streamUrl": "http://audio1.radioreference.com/907330774",
     "isLive": true
   }
 ]
