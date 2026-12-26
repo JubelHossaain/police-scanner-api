@@ -190,16 +190,6 @@
     "isLive": true
   },
   {
-    "id": "3fd889ecd4ab3ff0414456eec9c84d6a",
-    "name": "Cops and Robbers: Police Procedural OTR KOTR",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Old Time Radio OTR holiday",
-    "listeners": 10,
-    "streamUrl": "https://streams.kf7k.com/listen/cops/radio.mp3",
-    "isLive": true
-  },
-  {
     "id": "6bfced6534b314f3e03dc93b4989d680",
     "name": "East BAton Rouge",
     "state": "USA / National",
@@ -377,6 +367,16 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://3f3a2680.edge.cloudrad.io:10088/live",
+    "isLive": true
+  },
+  {
+    "id": "593c367d814c68e218275c0c0e82c896",
+    "name": "ap-la-batonrouge",
+    "state": "USA / National",
+    "city": "USA / National",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://52.73.63.36:8000/ap-la-batonrouge",
     "isLive": true
   },
   {
