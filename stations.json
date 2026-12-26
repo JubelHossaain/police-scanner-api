@@ -40,16 +40,6 @@
     "isLive": true
   },
   {
-    "id": "d9b5fdb4eda63947b0ff89fe603745d1",
-    "name": "76F911-VHF - Sanilac County Michigan, Fire Dispatch 151.01000 - moses.bz",
-    "state": "Michigan",
-    "city": "Sanilac County, Michigan",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://audio.moses.bz:80/76f911-vhf",
-    "isLive": true
-  },
-  {
     "id": "64aa216e60f444b256650a77e865cc0a",
     "name": "76P911-VHF - Sanilac County Michigan, Police Dispatch 155.53500 - moses.bz",
     "state": "Michigan",
@@ -370,16 +360,6 @@
     "isLive": true
   },
   {
-    "id": "593c367d814c68e218275c0c0e82c896",
-    "name": "ap-la-batonrouge",
-    "state": "USA / National",
-    "city": "USA / National",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://52.73.63.36:8000/ap-la-batonrouge",
-    "isLive": true
-  },
-  {
     "id": "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
     "name": "San Mateo Fire Dispatch Control 1",
     "state": "California",
@@ -497,6 +477,26 @@
     "tags": "",
     "listeners": 1,
     "streamUrl": "https://firevibesradio1.radioca.st/",
+    "isLive": true
+  },
+  {
+    "id": "55d899ea-593d-455a-89f8-6cb7cb863a22",
+    "name": "Omega Fire Oregon Radio",
+    "state": "Oregon",
+    "city": "Oregon",
+    "tags": "",
+    "listeners": 1,
+    "streamUrl": "https://stream.zeno.fm/723rnfg25k0uv",
+    "isLive": true
+  },
+  {
+    "id": "cd192b68-46ac-4fa2-9eda-73fc4d84c8e1",
+    "name": "Radio Uncîon 7 Fire Ministries",
+    "state": "Pennsylvania",
+    "city": "Pennsylvania",
+    "tags": "",
+    "listeners": 1,
+    "streamUrl": "https://server.livestreamingcp.com:8016/stream",
     "isLive": true
   }
 ]
