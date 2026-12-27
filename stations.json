@@ -280,16 +280,6 @@
     "isLive": true
   },
   {
-    "id": "812cd0578beb08c110e8299867c46c10",
-    "name": "Monroe County Fire Service Talkgroups",
-    "state": "USA / National",
-    "city": "Monroe County",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://icecast.wren.digital:8000/MonroeCountyFire",
-    "isLive": true
-  },
-  {
     "id": "68e73a3fb3fc0c502539ba30d97e1903",
     "name": "Monroe Public Safety",
     "state": "USA / National",
@@ -377,6 +367,16 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://52.73.63.36:8000/ap-la-batonrouge",
+    "isLive": true
+  },
+  {
+    "id": "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
+    "name": "San Mateo Fire Dispatch Control 1",
+    "state": "California",
+    "city": "California",
+    "tags": "",
+    "listeners": 1,
+    "streamUrl": "https://cast1.sql2.smrn.com/7401/",
     "isLive": true
   },
   {
