@@ -20,16 +20,6 @@
     "isLive": true
   },
   {
-    "id": "23196437aadf7866025104a499b657f9",
-    "name": "Baltimore City Fire",
-    "state": "Maryland",
-    "city": "Maryland",
-    "tags": "Scanner",
-    "listeners": 10,
-    "streamUrl": "http://52.73.63.36:8000/baltimorefire",
-    "isLive": true
-  },
-  {
     "id": "ab696b2d5965b767de130398dd2f9e32",
     "name": "44F911-VHF - Lapeer County Michigan, Fire Dispatch 151.1300 - moses.bz",
     "state": "Michigan",
@@ -277,6 +267,16 @@
     "tags": "Scanner",
     "listeners": 10,
     "streamUrl": "http://52.73.63.36:8000/louisvillefire",
+    "isLive": true
+  },
+  {
+    "id": "812cd0578beb08c110e8299867c46c10",
+    "name": "Monroe County Fire Service Talkgroups",
+    "state": "USA / National",
+    "city": "Monroe County",
+    "tags": "Scanner",
+    "listeners": 10,
+    "streamUrl": "http://icecast.wren.digital:8000/MonroeCountyFire",
     "isLive": true
   },
   {
