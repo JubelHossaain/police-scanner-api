@@ -8,12 +8,14 @@ Writes:
 Reads, if present:
   extra_feeds.json - your own feeds
   events.json      - events you publish (see load_events)
-Nearby: the app sorts stations.json by distance from the user, using lat / lon.
+Nearby: the app sorts stations by distance from the user, using lat / lon.
 
-Sources (both are open directories):
-  1. radio-browser.info   - public-domain data, free for commercial apps
-  2. dir.xiph.org         - the public Icecast directory
-  3. extra_feeds.json     - optional, your own feeds (see load_extra_feeds)
+Sources:
+  1. scanbc.com           - volunteer police / fire / airport scanners in British Columbia
+  2. weatherradio.org     - open API with NOAA Weather Radio streams
+  3. SEED_FEEDS           - independent streams, used only when they are on air
+  4. radio-browser.info   - public-domain directory, free for commercial apps
+  5. dir.xiph.org         - the public Icecast directory
 
 Run:  python3 fetch_stations.py
 Only the Python standard library is needed.
@@ -392,7 +394,7 @@ def http_get(url, timeout=25):
 
 
 def make_station(name, url, tags="", raw_state="", country="", country_name="", votes=0, clicks=0,
-                 bitrate=0, geo=None, changed="", station_id=None):
+                 bitrate=0, geo=None, changed="", station_id=None, place="", kind="", live=None):
     fix = HOST_FIXES.get(urllib.parse.urlsplit(url).hostname or "")
     if fix:
         country, raw_state, country_name = fix[0], fix[1], ""
@@ -404,9 +406,9 @@ def make_station(name, url, tags="", raw_state="", country="", country_name="", 
         country, re.sub(r"^The ", "", country_name) or "Unknown")
     state = state or country_name
     shown = short_name(clean_name(name, state))
-    city = city or known_place(shown, state) or ""
+    city = place or city or known_place(shown, state) or ""
     lat, lon, precision = map_point(shown, city, state, geo)
-    popularity = votes + clicks
+    popularity = votes + clicks + (live or 0)
     return {
         "id": station_id or hashlib.md5(url.encode()).hexdigest(),
         "name": shown,
@@ -414,16 +416,18 @@ def make_station(name, url, tags="", raw_state="", country="", country_name="", 
         "countryCode": country,
         "state": state,
         "city": subtitle(shown, city, state),
-        "category": category(name, tags),
+        "category": kind or category(name, tags),
         "tags": tags,
         "listeners": max(votes, 1),   # directory votes, same meaning as before
-        "popularity": popularity,     # votes + plays in the last 24 hours
+        "liveListeners": live,        # real count from the stream server, or null
+        "popularity": popularity,     # votes, plays in the last 24 hours and live listeners
         "lat": lat,
         "lon": lon,
         "locationPrecision": precision,
         "streamUrl": url,
         "isLive": True,
         "_changed": changed,
+        "_on_air": live is not None,  # the server itself reports this stream as running
         "_score": activity + min(popularity, 100) + (20 if STRONG.search(name) else 0),
     }
 
@@ -479,6 +483,100 @@ def from_radio_browser(stats):
                "changed": item.get("lastchangetime_iso8601") or "", "station_id": item.get("stationuuid")}
 
 
+def from_weatherradio(stats):
+    """NOAA Weather Radio streams from the open API described on https://weatherradio.org"""
+    try:
+        sources = json.loads(http_get("https://icestats.weatherradio.org/"))["icestats"]["source"]
+        sites = json.loads(http_get("https://transmitters.weatherradio.org/"))["transmitters"]
+    except Exception as error:
+        stats["errors"].append(f"weatherradio.org: {error}")
+        return
+    best = {}
+    for source in sources if isinstance(sources, list) else [sources]:
+        url = source.get("listenurl") or ""
+        call = re.search(rf"/({NWR_CALL})[^/]*$", url)
+        if not call or call[1] not in sites or "ogg" in (source.get("server_type") or ""):
+            continue                                     # iOS does not play Ogg
+        if call[1] not in best or source["listeners"] > best[call[1]]["listeners"]:
+            best[call[1]] = source
+    for call, source in best.items():
+        site = sites[call]
+        yield {"name": f"NOAA Weather Radio {site['SITENAME']} ({call})", "url": source["listenurl"],
+               "tags": "noaa,weather radio", "raw_state": site["SITESTATE"], "country": "US",
+               "geo": (site["LAT"], site["LON"]), "place": site["SITENAME"], "kind": "Weather",
+               "live": int(source["listeners"]),
+               "station_id": f"nwr-{call}"}
+
+
+# ScanBC (https://www.scanbc.com) is a volunteer scanner community in British Columbia.
+# mount: (name, place, category, lat, lon)
+SCANBC_URL = "https://icecast0.scanbc.com"
+SCANBC = {
+    "birken": ("Birken Area Fire", "Birken", "Fire & EMS", 50.48, -122.61),
+    "crdfirepager": ("Capital Region Fire Pager", "Victoria", "Fire & EMS", 48.43, -123.37),
+    "cyhc": ("Vancouver Harbour Airport", "Vancouver", "Aviation", 49.29, -123.12),
+    "cyvr1_app": ("Vancouver Airport Terminal", "Richmond", "Aviation", 49.19, -123.18),
+    "cyvr1_ctr": ("Vancouver Centre", "Vancouver", "Aviation", 49.19, -123.18),
+    "cyvr1_gnd": ("Vancouver Airport Ground", "Richmond", "Aviation", 49.19, -123.18),
+    "cyvr1_gnd_twr": ("Vancouver Airport Tower and Ground", "Richmond", "Aviation", 49.19, -123.18),
+    "cyvr1_twr": ("Vancouver Airport Tower", "Richmond", "Aviation", 49.19, -123.18),
+    "kamloops": ("Kamloops Fire Rescue", "Kamloops", "Fire & EMS", 50.67, -120.33),
+    "kelowna": ("Kelowna Area Scanner", "Kelowna", "Public Safety", 49.89, -119.50),
+    "nanaimo": ("Nanaimo Area Scanner", "Nanaimo", "Public Safety", 49.17, -123.94),
+    "nelson": ("Nelson Fire and Ambulance", "Nelson", "Fire & EMS", 49.49, -117.29),
+    "northok": ("North Okanagan Fire and Ambulance", "Vernon", "Fire & EMS", 50.27, -119.27),
+    "quesnel": ("Quesnel Fire, Ambulance and Rescue", "Quesnel", "Fire & EMS", 52.98, -122.49),
+    "southcoastvhf": ("South Coast VHF Scanner", "", "Public Safety", 49.25, -123.10),
+    "summerlandfd": ("Summerland and Penticton Fire", "Summerland", "Fire & EMS", 49.60, -119.68),
+    "swbcehsprov": ("BC Air Ambulance", "", "Fire & EMS", 49.25, -123.10),
+    "swbcws": ("Southwest BC Wildfire", "", "Fire & EMS", 49.25, -123.10),
+    "trail": ("Trail Fire, Ambulance and Rescue", "Trail", "Fire & EMS", 49.10, -117.71),
+    "vernonsar": ("Vernon Search and Rescue", "Vernon", "Fire & EMS", 50.27, -119.27),
+}
+
+
+def from_scanbc(stats):
+    """Read the server's status page; only feeds that are on air right now are listed there."""
+    try:
+        page = http_get(f"{SCANBC_URL}/status.xsl").decode("utf-8", "replace")
+    except Exception as error:
+        stats["errors"].append(f"scanbc: {error}")
+        return
+    text = html.unescape(re.sub(r"<[^>]+>", " ", page))
+    for block in re.split(r"Mount Point\s+/", text)[1:]:
+        mount = block.split()[0]
+        listeners = re.search(r"Current Listeners:\s*(\d+)", block)
+        if mount not in SCANBC or not listeners or "audio/mpeg" not in block:
+            continue
+        name, place, kind, lat, lon = SCANBC[mount]
+        yield {"name": name, "url": f"{SCANBC_URL}/{mount}", "tags": "scanner,scanbc",
+               "raw_state": "British Columbia", "country": "CA", "country_name": "Canada",
+               "geo": (lat, lon), "place": place, "kind": kind, "live": int(listeners[1]),
+               "station_id": f"scanbc-{mount}"}
+
+
+# Independent streams from public link lists. Not confirmed on air: the health check
+# decides on every run, so dead ones never reach the app.
+SEED_FEEDS = [
+    # name, url, state, country, tags
+    ("Polk County Sheriff Southwest", "http://audio.scancaster.net:8000/PolkCoFL", "FL", "US", "police,scanner"),
+    ("Lakeland Police", "http://audio.scancaster.net:8000/LakelandPD", "FL", "US", "police,scanner"),
+    ("Butler County Public Safety", "http://audio.scancaster.net:8000/ButlerCoPA", "PA", "US", "scanner"),
+    ("Washington County Public Safety", "http://audio.scancaster.net:8000/WashCoDPS", "PA", "US", "scanner"),
+    ("Westmoreland County Fire & EMS", "http://audio.scancaster.net:8000/WestmoCoFDEMS", "PA", "US", "fire,ems"),
+    ("Kern County Police and Fire", "http://nyc05.egihosting.com:3070/listen.pls", "CA", "US", "police,fire"),
+    ("Central California Fire", "http://nyc05.egihosting.com:3072/listen.pls", "CA", "US", "fire,scanner"),
+    ("Kern County Sheriff", "http://nyc05.egihosting.com:3074/listen.pls", "CA", "US", "police,scanner"),
+    ("Moss Vale Area Scanner", "http://s33.myradiostream.com:14502/listen.mp3", "New South Wales", "AU", "scanner"),
+]
+
+
+def from_seeds(stats):
+    for name, url, state, country, tags in SEED_FEEDS:
+        yield {"name": name, "url": url, "raw_state": state, "country": country, "tags": tags,
+               "country_name": "Australia" if country == "AU" else ""}
+
+
 def from_wxradio(stats):
     if not WXRADIO_PERMISSION:
         return
@@ -532,18 +630,25 @@ def url_key(url):
 
 
 def collect(stats):
-    found = {}
-    for source, feeds in (("extra", load_extra_feeds), ("radio-browser", from_radio_browser), ("xiph", from_xiph),
+    found, calls = {}, set()
+    for source, feeds in (("extra", load_extra_feeds), ("scanbc", from_scanbc),
+                          ("weatherradio", from_weatherradio), ("independent", from_seeds),
+                          ("radio-browser", from_radio_browser), ("xiph", from_xiph),
                           ("wxradio", from_wxradio)):
         for feed in feeds(stats):
             url, name = feed["url"], feed["name"]
             if not name or not url.startswith(("http://", "https://")) or url_key(url) in found:
                 continue
-            if source != "extra" and not is_scanner_feed(name, feed["tags"], feed.get("bitrate")):
+            if source in ("radio-browser", "xiph") and not is_scanner_feed(name, feed["tags"], feed.get("bitrate")):
                 continue
             if is_restricted(url):
                 stats["restricted"].add(url_key(url))
                 continue
+            call = re.search(rf"\b{NWR_CALL}\b", name)
+            if call and call[0] in calls:
+                continue                                 # same NOAA transmitter from another host
+            if call:
+                calls.add(call[0])
             found[url_key(url)] = make_station(**feed)
             stats["sources"][source] = stats["sources"].get(source, 0) + 1
     return list(found.values())
@@ -571,6 +676,8 @@ def probe(url, depth=0):
 
 def check_health(station):
     url = station["streamUrl"]
+    if station["_on_air"]:
+        return station               # no need to load a volunteer's server again
     # iOS blocks plain http by default, so use https when the server has it.
     options = ["https://" + url[7:], url] if url.startswith("http://") else [url]
     for option in options * 2:          # try twice, so one slow answer does not drop a feed
@@ -661,7 +768,9 @@ def build_api(stations):
         "generatedAt": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "stations": [{**s, "activeEvent": current.get(s["id"])} for s in stations],
         "browse": {
-            "popular": ids(sorted(stations, key=lambda s: -s["popularity"])[:TOP_LIST_SIZE]),
+            # Police and fire come before weather.
+            "popular": ids(sorted(stations, key=lambda s: (s["category"] == "Weather", -s["popularity"]))
+                           [:TOP_LIST_SIZE]),
             "newest": ids(sorted(stations, key=lambda s: s["addedAt"], reverse=True)[:TOP_LIST_SIZE]),
             "byArea": [{"name": country, "count": len(items),
                         "areas": [{"name": state, "count": len(sub), "stationIds": ids(sub)}
