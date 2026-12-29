@@ -2,12 +2,12 @@
 """Build the scanner feed list for the iOS app (worldwide).
 
 Writes:
-  api.json         - the file the app loads: stations + Browse + Events
+  api.json         - the file the app loads: stations + Browse + Events + Clips
   stations.json    - the same stations as a plain list (for older app versions)
   first_seen.json  - when each feed first appeared (keep it: "Newest" uses it)
 Reads, if present:
   extra_feeds.json - your own feeds
-  events.json      - events you publish (see load_events)
+  events.json      - extra events you publish by hand (see load_events)
 Nearby: the app sorts stations by distance from the user, using lat / lon.
 
 Sources:
@@ -16,6 +16,8 @@ Sources:
   3. SEED_FEEDS           - independent streams, used only when they are on air
   4. radio-browser.info   - public-domain directory, free for commercial apps
   5. dir.xiph.org         - the public Icecast directory
+Events: National Weather Service, NIFC and BC Wildfire Service, San Francisco open data.
+Clips:  Internet Archive recordings under CC BY, CC BY-ND or public domain (see CLIPS).
 
 Run:  python3 fetch_stations.py
 Only the Python standard library is needed.
@@ -29,8 +31,10 @@ import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from concurrent.futures import ThreadPoolExecutor
+from math import asin, cos, radians, sin, sqrt
+from zoneinfo import ZoneInfo
 
 # ---------------------------------------------------------------- settings
 OUTPUT_FILE = "stations.json"
@@ -253,7 +257,7 @@ def map_point(name, city, state, geo):
     if geo and geo[0] is not None and geo[1] is not None and (geo[0] or geo[1]):
         lat, lon = float(geo[0]), float(geo[1])
         # Directory points are typed by hand; ignore one far from the named place.
-        if not known or (abs(lat - known[0]) < 1 and abs(lon - known[1]) < 1.5):
+        if not known or (abs(lat - known[0]) < 0.75 and abs(lon - known[1]) < 1):
             return round(lat, 4), round(lon, 4), "exact"
     if known:
         return *known, "city"
@@ -483,6 +487,9 @@ def from_radio_browser(stats):
                "changed": item.get("lastchangetime_iso8601") or "", "station_id": item.get("stationuuid")}
 
 
+COUNTY_CODES = {}      # station id: the county codes its NOAA transmitter covers
+
+
 def from_weatherradio(stats):
     """NOAA Weather Radio streams from the open API described on https://weatherradio.org"""
     try:
@@ -501,6 +508,7 @@ def from_weatherradio(stats):
             best[call[1]] = source
     for call, source in best.items():
         site = sites[call]
+        COUNTY_CODES[f"nwr-{call}"] = set(site.get("SAME") or [])
         yield {"name": f"NOAA Weather Radio {site['SITENAME']} ({call})", "url": source["listenurl"],
                "tags": "noaa,weather radio", "raw_state": site["SITESTATE"], "country": "US",
                "geo": (site["LAT"], site["LON"]), "place": site["SITENAME"], "kind": "Weather",
@@ -725,31 +733,373 @@ def add_dates(stations):
 
 EVENT_TYPES = {"shooting", "wildfire", "structure_fire", "vehicle_accident", "police_activity",
                "rescue", "weather", "other"}
+PAST_EVENT_DAYS = 3
+MAX_PAST_EVENTS = 40
+WILDFIRE_RANGE_KM = 200
+
+
+def utc(moment):
+    """A datetime as the text form that Swift's .iso8601 decoder accepts."""
+    return moment.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def from_millis(value):
+    return utc(datetime.fromtimestamp(value / 1000, timezone.utc)) if value else None
+
+
+def make_event(event_id, station, kind, title, started, ended=None, **extra):
+    return {"id": event_id, "stationId": station["id"], "type": kind, "title": title,
+            "startedAt": started, "endedAt": ended,
+            "details": extra.get("details"), "area": extra.get("area"),
+            "lat": extra.get("lat"), "lon": extra.get("lon"), "expiresAt": extra.get("expires"),
+            "source": extra["source"], "sourceUrl": extra.get("url")}
+
+
+def distance_km(lat1, lon1, lat2, lon2):
+    a, b = radians(lat1), radians(lat2)
+    h = sin((b - a) / 2) ** 2 + cos(a) * cos(b) * sin(radians(lon2 - lon1) / 2) ** 2
+    return 12742 * asin(sqrt(h))
+
+
+def nearest_station(stations, lat, lon, state):
+    """The closest feed in the same state, police and fire feeds before weather ones."""
+    options = []
+    for s in stations:
+        if s["lat"] is None or s["state"] != state:
+            continue
+        away = distance_km(lat, lon, s["lat"], s["lon"])
+        if away <= WILDFIRE_RANGE_KM:
+            options.append((s["category"] in ("Weather", "Aviation", "Railroad"), away, s["id"], s))
+    return min(options)[3] if options else None
+
+
+# Most urgent first. Watches, marine warnings and other alerts are left out.
+WEATHER_RANK = ["Tornado Warning", "Extreme Wind Warning", "Flash Flood Warning", "Tsunami Warning",
+                "Hurricane Warning", "Storm Surge Warning", "Severe Thunderstorm Warning",
+                "Blizzard Warning", "Ice Storm Warning", "Fire Warning", "Evacuation Immediate",
+                "Red Flag Warning", "Tropical Storm Warning", "Winter Storm Warning",
+                "Extreme Heat Warning", "Extreme Cold Warning", "High Wind Warning",
+                "Coastal Flood Warning", "Flood Warning"]
+
+
+def alert_key(alert):
+    """The same id for every update of one warning (office, type and number from its VTEC code)."""
+    vtec = (alert["parameters"].get("VTEC") or [""])[0].split(".")
+    year = alert["sent"][:4]
+    key = "-".join(vtec[2:6] + [year]) if len(vtec) > 6 else hashlib.md5(alert["id"].encode()).hexdigest()[:16]
+    return f"nws-{key.lower()}"
+
+
+STILL_LISTED = set()    # ids of warnings in force, including ones not chosen for any feed
+
+
+def weather_events(stations):
+    """The most urgent National Weather Service warning for each feed's own counties."""
+    query = urllib.parse.urlencode({"status": "actual", "severity": "Extreme,Severe"})
+    data = json.loads(http_get(f"https://api.weather.gov/alerts/active?{query}"))
+    alerts = [f["properties"] for f in data["features"] if f["properties"]["event"] in WEATHER_RANK]
+    STILL_LISTED.update(alert_key(a) for a in alerts)
+    alerts.sort(key=lambda a: (WEATHER_RANK.index(a["event"]), a["sent"]))
+    events, used = [], set()
+    for station in stations:
+        codes = COUNTY_CODES.get(station["id"], set())
+        county = re.match(r"(.+) County, ", station["city"]) if station["countryCode"] == "US" else None
+        abbr = next((k for k, v in US_STATES.items() if v == station["state"]), "")
+        for alert in alerts:
+            local = county and re.search(rf"\b{re.escape(county[1])}, {abbr}\b", alert["areaDesc"])
+            if alert_key(alert) in used or not (local or codes & set(alert["geocode"].get("SAME", []))):
+                continue
+            used.add(alert_key(alert))
+            areas = alert["areaDesc"].split("; ")
+            area = "; ".join(areas[:2]) + (f" and {len(areas) - 2} more" if len(areas) > 2 else "")
+            ends = alert.get("ends") or alert.get("expires")
+            events.append(make_event(
+                alert_key(alert), station, "weather",
+                f"{alert['event']}: {area}", utc(datetime.fromisoformat(alert["sent"])),
+                details=alert.get("headline"), area=alert["areaDesc"][:300],
+                expires=utc(datetime.fromisoformat(ends)) if ends else None,
+                lat=station["lat"], lon=station["lon"],
+                source="National Weather Service", url=alert["@id"]))
+            break
+    return events
+
+
+def us_wildfire_events(stations):
+    """Wildfires (not planned burns) reported in the last week, from NIFC open data."""
+    query = urllib.parse.urlencode({
+        "where": "IncidentTypeCategory='WF' AND FireOutDateTime IS NULL AND IncidentSize >= 10 "
+                 "AND FireDiscoveryDateTime >= CURRENT_TIMESTAMP - INTERVAL '7' DAY",
+        "outFields": "IrwinID,IncidentName,IncidentSize,PercentContained,POOCounty,POOState,"
+                     "FireDiscoveryDateTime", "outSR": "4326", "f": "json"})
+    data = json.loads(http_get("https://services3.arcgis.com/T4QMspbfLg3qTGWY/arcgis/rest/services/"
+                               f"WFIGS_Incident_Locations_Current/FeatureServer/0/query?{query}"))
+    events = []
+    for feature in data["features"]:
+        fire, point = feature["attributes"], feature.get("geometry")
+        state = US_STATES.get((fire["POOState"] or "")[3:])
+        station = point and nearest_station(stations, point["y"], point["x"], state)
+        if not station:
+            continue
+        name = re.sub(r"\s+fire$", "", (fire["IncidentName"] or "").strip(), flags=re.I).title()
+        size = f"{fire['IncidentSize']:,.0f} acres"
+        contained = fire["PercentContained"]
+        events.append(make_event(
+            f"fire-{fire['IrwinID'].strip('{}').lower()}", station, "wildfire",
+            f"{name} Fire: {size} in {fire['POOCounty']} County, {state}",
+            from_millis(fire["FireDiscoveryDateTime"]),
+            details=size + (f", {contained:.0f}% contained" if contained is not None else ""),
+            area=f"{fire['POOCounty']} County, {state}", lat=round(point["y"], 4), lon=round(point["x"], 4),
+            source="National Interagency Fire Center", url="https://data-nifc.opendata.arcgis.com"))
+    return events
+
+
+def bc_wildfire_events(stations):
+    """Fires that are not yet under control, from the BC Wildfire Service."""
+    query = urllib.parse.urlencode({"where": "FIRE_STATUS IN ('Out of Control','Being Held')",
+                                    "outFields": "*", "returnGeometry": "false", "f": "json"})
+    data = json.loads(http_get("https://delivery.maps.gov.bc.ca/arcgis/rest/services/mpcm/bcgwpub/"
+                               f"MapServer/502/query?{query}"))
+    events = []
+    for feature in data["features"]:
+        fire = feature["attributes"]
+        station = nearest_station(stations, fire["LATITUDE"], fire["LONGITUDE"], "British Columbia")
+        if not station or (fire["CURRENT_SIZE"] or 0) < 4:
+            continue
+        place = fire["GEOGRAPHIC_DESCRIPTION"] or fire["FIRE_NUMBER"]
+        events.append(make_event(
+            f"bcfire-{fire['FIRE_NUMBER']}", station, "wildfire", f"Wildfire: {place}",
+            from_millis(fire["IGNITION_DATE"]),
+            details=f"{fire['CURRENT_SIZE']:,.0f} hectares, {fire['FIRE_STATUS'].lower()}", area=place,
+            lat=fire["LATITUDE"], lon=fire["LONGITUDE"],
+            source="BC Wildfire Service", url=fire["FIRE_URL"]))
+    return events
+
+
+# Only these call types are shown. Calls about health, suicide, children, missing
+# people or domestic violence are never used. Titles say "Reported" because a call
+# is a report, not a confirmed crime.
+SF_CALLS = {
+    "SHOOTING": ("shooting", "Reported shooting"),
+    "SHOTS FIRED": ("shooting", "Reported shots fired"),
+    "SHOT SPOTTER": ("shooting", "Gunshot sensor alert"),
+    "STABBING": ("police_activity", "Reported stabbing"),
+    "PERSON W/GUN": ("police_activity", "Report of a person with a gun"),
+    "PERSON W/KNIFE": ("police_activity", "Report of a person with a knife"),
+    "ROBBERY": ("police_activity", "Reported robbery"),
+    "STRONGARM ROBBERY": ("police_activity", "Reported robbery"),
+    "BURGLARY": ("police_activity", "Reported burglary"),
+    "PERSON BREAKING IN": ("police_activity", "Reported break-in"),
+    "EXPLOSION": ("other", "Reported explosion"),
+    "FIRE": ("structure_fire", "Reported fire"),
+    "INJURY VEH ACCIDENT": ("vehicle_accident", "Vehicle accident with injury"),
+}
+
+
+def san_francisco_events(stations):
+    """Urgent police calls from San Francisco's open data (public domain, updated every 10 minutes)."""
+    station = next((s for s in stations if s["city"].startswith("San Francisco") and s["category"] == "Police"), None)
+    if not station:
+        return []
+    query = urllib.parse.urlencode({"$limit": "1000", "$order": "received_datetime DESC"})
+    calls = json.loads(http_get(f"https://data.sf.gov/resource/gnap-fj3t.json?{query}"))
+    pacific, now = ZoneInfo("America/Los_Angeles"), datetime.now(timezone.utc)
+
+    def moment(text):
+        return datetime.fromisoformat(text).replace(tzinfo=pacific).astimezone(timezone.utc)
+
+    active, past = [], []
+    for call in calls:
+        kind = SF_CALLS.get(call.get("call_type_final_desc") or call.get("call_type_original_desc"))
+        urgent = (call.get("priority_final") or call.get("priority_original")) == "A"
+        if not kind or not urgent or call.get("sensitive_call") is not False:
+            continue
+        started = moment(call["received_datetime"])
+        closed = moment(call["close_datetime"]) if call.get("close_datetime") else None
+        if now - started > timedelta(hours=24) or (not closed and now - started > timedelta(hours=4)):
+            continue
+        area = call.get("analysis_neighborhood")       # the neighborhood only, never the corner
+        event = make_event(f"sfpd-{call['id']}", station, kind[0], kind[1] + (f", {area}" if area else ""),
+                           utc(started), utc(closed) if closed else None,
+                           details="From a police dispatch call. Not confirmed.",
+                           area=f"{area}, San Francisco" if area else "San Francisco",
+                           lat=station["lat"], lon=station["lon"],
+                           source="City of San Francisco", url="https://data.sf.gov/d/gnap-fj3t")
+        (past if closed else active).append(event)
+    return active + past[:10]
 
 
 def load_events(stations):
-    """Read events.json and split it into active and past, newest first.
+    """Events you write yourself in events.json:
     [{"id": "e1", "stationId": "<id from stations>", "type": "vehicle_accident",
       "title": "Vehicle Accident", "startedAt": "2026-12-29T08:19:00Z", "endedAt": null}]
     An event is active until endedAt is filled in."""
     if not os.path.exists(EVENTS_FILE):
-        return [], []
-    known, events = {s["id"] for s in stations}, []
+        return []
+    known, events = {s["id"]: s for s in stations}, []
     with open(EVENTS_FILE, encoding="utf-8") as f:
         for item in json.load(f):
             if item["stationId"] not in known:
                 print(f"Event {item['id']} skipped: its station is not in the list", file=sys.stderr)
                 continue
-            events.append({"id": item["id"], "stationId": item["stationId"],
-                           "type": item.get("type") if item.get("type") in EVENT_TYPES else "other",
-                           "title": item["title"], "startedAt": item["startedAt"],
-                           "endedAt": item.get("endedAt")})
-    events.sort(key=lambda e: e["startedAt"], reverse=True)
-    return [e for e in events if not e["endedAt"]], [e for e in events if e["endedAt"]]
+            station = known[item["stationId"]]
+            events.append(make_event(
+                item["id"], station, item.get("type") if item.get("type") in EVENT_TYPES else "other",
+                item["title"], item["startedAt"], item.get("endedAt"), details=item.get("details"),
+                area=item.get("area"), lat=station["lat"], lon=station["lon"], source="Editor"))
+    return events
 
 
-def build_api(stations):
-    """One object that fills the Browse and Events tabs."""
+EVENT_SOURCES = {"nws": weather_events, "fire": us_wildfire_events, "bcfire": bc_wildfire_events,
+                 "sfpd": san_francisco_events}
+
+
+def collect_events(stations, old_api):
+    """Return (active, past), newest first. An event that its source stops listing becomes past."""
+    now = datetime.now(timezone.utc)
+    events, failed = {e["id"]: e for e in load_events(stations)}, set()
+    for prefix, source in EVENT_SOURCES.items():
+        try:
+            events.update((e["id"], e) for e in source(stations))
+        except Exception as error:
+            failed.add(prefix)
+            print(f"Event source problem: {prefix}: {error!r}", file=sys.stderr)
+
+    known = {s["id"] for s in stations}
+    old = old_api.get("events", {})
+    for event in old.get("active", []) + old.get("past", []):
+        prefix = event["id"].split("-")[0]
+        if event["stationId"] not in known or prefix not in EVENT_SOURCES:
+            continue
+        if event["id"] in events:           # an update keeps the first start time
+            events[event["id"]]["startedAt"] = min(event["startedAt"], events[event["id"]]["startedAt"])
+            continue
+        if prefix == "sfpd" and prefix not in failed:
+            continue                        # the city may have marked the call as sensitive
+        if prefix == "fire" and not event["endedAt"] and event["startedAt"] < utc(now - timedelta(days=7)):
+            continue                        # too old for the list, but not necessarily out
+        expired = event.get("expiresAt") and event["expiresAt"] <= utc(now)
+        if not event["endedAt"] and (expired or prefix not in failed and event["id"] not in STILL_LISTED):
+            event = {**event, "endedAt": event["expiresAt"] if expired else utc(now)}
+        events[event["id"]] = event
+
+    oldest = utc(now - timedelta(days=PAST_EVENT_DAYS))
+    ordered = sorted(events.values(), key=lambda e: e["startedAt"], reverse=True)
+    past = [e for e in ordered if e["endedAt"] and e["endedAt"] >= oldest]
+    past.sort(key=lambda e: e["endedAt"], reverse=True)
+    return [e for e in ordered if not e["endedAt"]], past[:MAX_PAST_EVENTS]
+
+
+# Recordings on the Internet Archive whose uploader chose a license that allows use in
+# an app, commercial ones too. CC BY-ND means: play the file unchanged and show the credit.
+# No recording of a deadly event is included.
+CC_BY, CC_BY_ND3, CC_BY_ND4 = "CC BY 3.0 US", "CC BY-ND 3.0", "CC BY-ND 4.0"
+LICENSE_URLS = {
+    CC_BY: "https://creativecommons.org/licenses/by/3.0/us/",
+    CC_BY_ND3: "https://creativecommons.org/licenses/by-nd/3.0/",
+    CC_BY_ND4: "https://creativecommons.org/licenses/by-nd/4.0/",
+    "Public domain": "https://creativecommons.org/licenses/publicdomain/",
+}
+# archive id, file, seconds, second where the call starts, title, caption, feed name, category,
+# recorded on, lat, lon, creator, license
+CLIPS = [
+    ("MABostonPDXmasEve201720171224174533484217472", "MA Boston PD Xmas Eve 2017 201712241745-334842-17472.mp3",
+     1830, 992, "Boston Police put out a bulletin for Santa Claus", "License plate XMAS 1",
+     "Boston Police", "Funny", "2017-12-24", 42.36, -71.06, "Broadcastify", CC_BY_ND3),
+    ("CAMendocinoCountyVegFirePotterValley20170703175556821920214",
+     "CA Mendocino County veg fire Potter Valley 2017 07 03 1755-568219-20214.mp3",
+     1780, 360, "Engines and aircraft sent to a compost pile", "The wildfire that was not",
+     "Mendocino County Fire", "Funny", "2017-07-03", 39.32, -123.11, "Broadcastify", CC_BY_ND3),
+    ("VTStrattonFD20171212110225144324921", "VT Stratton FD 201712121102-251443-24921.mp3",
+     1591, 0, "Workers set off the fire alarm", "Just a typical call",
+     "Stratton Fire Department", "Funny", "2017-12-12", 43.04, -72.91, "Broadcastify", CC_BY_ND3),
+    ("NyDutchessCoMultiToneSetsDcnyfire11552086437", "ny dutchess co multi tone sets dcnyfire-1-1552086437.mp3",
+     81, 0, "So many tones for one announcement", "All that to cancel a training burn",
+     "Dutchess County Fire", "Weird", "2019-03-08", 41.77, -73.74, "OpenMHz", CC_BY_ND4),
+    ("mahyannisairportminorife20200109951am085159011522540",
+     "MA Hyannis Airport minor IFE 2020 01 09 951am 0851-590115-22540.mp3",
+     1896, 1123, "Small plane reports trouble in the air", "In-flight emergency at Hyannis Airport",
+     "Hyannis Fire Department", "Weird", "2020-01-09", 41.67, -70.28, "Broadcastify", CC_BY_ND4),
+    ("MABostonDerailAtJfkSta201906110453727757497", "MA Boston derail at jfk sta 2019 06 11 0453-727757-497.mp3",
+     1898, 1330, "Red Line train comes off the tracks", "Engine 21 arrives at JFK Station",
+     "Boston Fire Department", "Weird", "2019-06-11", 42.32, -71.05, "Broadcastify", CC_BY_ND4),
+    ("TNLawrenceCoSouthernAccent20190518145355SoutheastSta12D5838",
+     "TN Lawrence Co southern accent 2019-05-18-145355-SoutheastSta12-D5838.mp3",
+     35, 0, "Station 12 gets the call", "A real 35-second fire dispatch",
+     "Lawrence County Fire", "Weird", "2019-05-18", 35.24, -87.33, "Broadcastify", CC_BY_ND4),
+    ("ChicagoWeatherRadioAugust17th2010", "08-17-10KZZ58NOAARadio162.525MHz.KankakeeIllinois1158CDT.mp3",
+     474, 0, "When a real person read the forecast", "Live Chicago forecast from 2010",
+     "NOAA Weather Radio KZZ58", "Weird", "2010-08-17", 41.12, -87.86, "The Audio Archivist", "Public domain"),
+    ("PoliceChaseOctober92009OttawaCountyMichigan", "chase.mp3",
+     1009, 0, "Chase after a stolen police car", "Someone took the patrol car",
+     "Ottawa County Sheriff", "Intense", "2009-10-09", 42.96, -86.00, "Internet Archive user", CC_BY),
+    ("MAFitchburgPDChase201701231517803746071", "MA Fitchburg PD chase 201701231517-80374-6071.mp3",
+     1816, 0, "Police chase through Fitchburg", None,
+     "Fitchburg Police", "Intense", "2017-01-23", 42.58, -71.80, "Broadcastify", CC_BY_ND3),
+    ("CALAFDSkirballFireStart2017120606453771312846", "CA LAFD skirball fire start 201712060645-377131-2846.mp3",
+     1816, 600, "First minutes of the Skirball Fire", "Brush fire in Bel Air",
+     "Los Angeles Fire Department", "Intense", "2017-12-06", 34.09, -118.47, "Broadcastify", CC_BY_ND3),
+    ("CASanJoseBrush2018111115383718710703", "CA San Jose brush 2018 11 11 1538-37187-10703.mp3",
+     1825, 900, "Brush fire near San Jose", "Tier 2 response",
+     "San Jose Fire Department", "Intense", "2018-11-11", 37.34, -121.89, "Broadcastify", CC_BY_ND4),
+    ("ma-nantucket-house-explosion-2020-11-12-1047-274196-24348",
+     "MA Nantucket house explosion 2020 11 12 1047-274196-24348.mp3",
+     1824, 900, "House explosion on Nantucket", "An island crew on a busy day",
+     "Nantucket Fire Department", "Intense", "2020-11-12", 41.28, -70.10, "Nantucket FD / Broadcastify", CC_BY_ND4),
+    ("MAChelsea6thAlarm20180502141183764717295", "MA Chelsea 6th alarm 201805021411-837647-17295.mp3",
+     1832, 1440, "Two engines, then six alarms", "John Street, Chelsea",
+     "Chelsea Fire Department", "Intense", "2018-05-02", 42.39, -71.03, "Broadcastify", CC_BY_ND4),
+    ("ma-revere-5th-alarm-146pm-edt-tape-2021-05-20-1246", "MA Revere 5th alarm 146pm EDT tape 2021 05 20 1246.mp3",
+     1897, 1311, "Five-alarm fire in Revere", "First alarm on Endicott Avenue",
+     "Revere Fire Department", "Intense", "2021-05-20", 42.41, -71.01, "Revere FD", CC_BY_ND4),
+    ("la-new-orleans-fd-multi-alarm-2020-dec-08-1530-211273-549",
+     "LA - New Orleans FD - multi alarm - 2020 Dec 08 1530-211273-549.mp3",
+     1897, 0, "Sent to check on smoke, found a building on fire", "One pumper, four floors of fire",
+     "New Orleans Fire Department", "Intense", "2020-12-08", 29.95, -90.07, "New Orleans / Broadcastify", CC_BY_ND4),
+    ("MAWaltham20170723MassiveFire02335314926089", "MA Waltham 2017 07 23 massive fire 0233-531492-6089.mp3",
+     1832, 869, "Huge overnight fire in Waltham", None,
+     "Waltham Fire Department", "Intense", "2017-07-23", 42.38, -71.24, "Broadcastify", CC_BY_ND3),
+    ("20170113YarmouthMAWorkingFireRadioTape", "2017 01 13 Yarmouth MA working fire radio tape.mp3",
+     1831, 870, "House fire in Yarmouth", None,
+     "Yarmouth Fire Department", "Intense", "2017-01-13", 41.70, -70.23, "Broadcastify", CC_BY_ND3),
+    ("cagilroygasleaknov1020191110134791142631258",
+     "CA Gilroy gas leak Nov 10 2019 11 10 1347-911426-31258.mp3",
+     1824, 420, "Smell of gas in a Gilroy home", "Seven units on the way",
+     "Stevens Creek Fire Department", "Intense", "2019-11-10", 37.01, -121.57, "Broadcastify", CC_BY_ND4),
+]
+
+
+def load_clips(old_api):
+    """CLIPS with real play and like counts from the Internet Archive."""
+    counts = {c["id"]: (c["plays"], c["likes"], c["commentCount"]) for c in old_api.get("clips", [])}
+    try:
+        query = urllib.parse.urlencode(
+            [("q", "identifier:(" + " OR ".join(f'"{c[0]}"' for c in CLIPS) + ")"), ("rows", "200"),
+             ("output", "json")] + [("fl[]", f) for f in ("identifier", "downloads", "num_favorites", "num_reviews")])
+        for doc in json.loads(http_get(f"https://archive.org/advancedsearch.php?{query}"))["response"]["docs"]:
+            counts[doc["identifier"]] = (int(doc.get("downloads") or 0), int(doc.get("num_favorites") or 0),
+                                         int(doc.get("num_reviews") or 0))
+    except Exception as error:
+        print(f"Clip counts not updated: {error!r}", file=sys.stderr)
+
+    clips = []
+    for (item, file, seconds, start, title, caption, feed, kind, day, lat, lon, creator, license_name) in CLIPS:
+        plays, likes, comments = counts.get(item, (0, 0, 0))
+        clips.append({
+            "id": item, "title": title, "stationName": feed, "lat": lat, "lon": lon, "category": kind,
+            "caption": caption, "creatorName": creator, "isTopCreator": False,
+            "createdAt": f"{day}T12:00:00Z",      # the recording date; the hour is not known
+            "plays": plays, "likes": likes, "commentCount": comments,
+            "audioUrl": f"https://archive.org/download/{item}/{urllib.parse.quote(file)}",
+            "durationSeconds": seconds, "startSeconds": start,
+            "license": license_name, "licenseUrl": LICENSE_URLS[license_name],
+            "credit": f"{creator}, via Internet Archive, {license_name}",
+            "sourceUrl": f"https://archive.org/details/{item}",
+        })
+    return clips
+
+
+def build_api(stations, old_api):
+    """One object that fills the Browse, Events and Clips tabs."""
     def ids(items):
         return [s["id"] for s in items]
 
@@ -759,7 +1109,7 @@ def build_api(stations):
             groups.setdefault(s[key], []).append(s)
         return sorted(groups.items(), key=lambda g: (-len(g[1]), g[0]))
 
-    active, past = load_events(stations)
+    active, past = collect_events(stations, old_api)
     current = {}
     for event in active:
         current.setdefault(event["stationId"], event)
@@ -780,6 +1130,7 @@ def build_api(stations):
                         for name, items in group(stations, "category")],
         },
         "events": {"active": active, "past": past},
+        "clips": load_clips(old_api),
     }
 
 
@@ -818,11 +1169,14 @@ def main():
     if len(final) < MIN_FEEDS_TO_SAVE:
         print(f"Only {len(final)} feeds, so {OUTPUT_FILE} was left unchanged.", file=sys.stderr)
         return 1
-    api = build_api(final)          # first, so a mistake in events.json changes nothing
+    old_api = load_old_api()
+    api = build_api(final, old_api)          # first, so a mistake in events.json changes nothing
     save_json(FIRST_SEEN_FILE, history)
     save_json(OUTPUT_FILE, final)
-    if without_time(api) != without_time(load_old_api()):
+    if without_time(api) != without_time(old_api):
         save_json(API_FILE, api)    # unchanged data makes no new commit
+    print(f"Events: {len(api['events']['active'])} active, {len(api['events']['past'])} past. "
+          f"Clips: {len(api['clips'])}.")
     plain = sum(s["streamUrl"].startswith("http://") for s in final)
     print(f"Saved {len(final)} feeds to {OUTPUT_FILE} ({plain} use plain http).")
     return 0
