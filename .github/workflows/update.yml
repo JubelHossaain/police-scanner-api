@@ -2,30 +2,34 @@ name: Update Scanner Stations
 
 on:
   schedule:
-    - cron: '*/15 * * * *' # প্রতি ১৫ মিনিট পরপর ২৪/৭ অটোমেটিক হেলথ-চেক চলবে
-  workflow_dispatch:
+    - cron: "*/15 * * * *"      # every 15 minutes, day and night
+  workflow_dispatch:            # adds a "Run workflow" button in the Actions tab
+  push:
+    branches: [main]
+    paths: [fetch_stations.py, events.json, extra_feeds.json, ".github/workflows/*.yml"]
 
 permissions:
-  contents: write
+  contents: write               # lets the job commit the new JSON
+
+concurrency:
+  group: update-stations
 
 jobs:
-  update-json:
+  update:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
+      - name: Fetch and check feeds
+        run: python3 fetch_stations.py
 
-      - name: Run health-check and fetch script
-        run: python fetch_stations.py
-
-      - name: Commit and push updated JSON
+      - name: Commit the new JSON
         run: |
-          git config --local user.email "action@github.com"
-          git config --local user.name "GitHub Action"
-          git add stations.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update verified live stations" && git push)
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add api.json stations.json first_seen.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Auto-update verified live stations"
+          git pull --rebase origin main
+          git push origin HEAD:main
