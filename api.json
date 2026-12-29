@@ -1,0 +1,496 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-29T08:55:50Z",
+  "stations": [
+    {
+      "id": "9d6d9530-ce29-45f5-af50-8f052716544e",
+      "name": "SomaFM SF Police Scanner",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "California",
+      "city": "San Francisco, California",
+      "category": "Police",
+      "tags": "police scanner",
+      "listeners": 1,
+      "popularity": 31,
+      "lat": 37.8098,
+      "lon": -121.2863,
+      "locationPrecision": "exact",
+      "streamUrl": "https://ice6.somafm.com/scanner-128-mp3",
+      "isLive": true,
+      "addedAt": "2026-12-12T01:51:08Z",
+      "activeEvent": null
+    },
+    {
+      "id": "16e2ffc0-ab42-4007-906a-7514607a4cc6",
+      "name": "NOAA Weather Radio KHB60 Seattle",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Washington",
+      "city": "Seattle, Washington",
+      "category": "Weather",
+      "tags": "weather radio",
+      "listeners": 1,
+      "popularity": 14,
+      "lat": 47.6248,
+      "lon": -122.5209,
+      "locationPrecision": "exact",
+      "streamUrl": "https://wxradio.bobc.io/stream/KHB60",
+      "isLive": true,
+      "addedAt": "2026-12-13T17:02:32Z",
+      "activeEvent": null
+    },
+    {
+      "id": "f8d2f332-a280-4d5c-8c94-dbc33ca9a8e1",
+      "name": "NOAA Weather Radio Station WXK49 in Memphis, Tennessee",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Tennessee",
+      "city": "Memphis, Tennessee",
+      "category": "Weather",
+      "tags": "",
+      "listeners": 1,
+      "popularity": 1,
+      "lat": 35.15,
+      "lon": -90.05,
+      "locationPrecision": "city",
+      "streamUrl": "https://usa10.fastcast4u.com:3210/1",
+      "isLive": true,
+      "addedAt": "2026-12-11T22:38:17Z",
+      "activeEvent": null
+    },
+    {
+      "id": "f74af9df-4ebb-47c5-be4c-8f422d8a4a1d",
+      "name": "Florida Fire & EMS Dispatch",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Florida",
+      "city": "Florida",
+      "category": "Fire & EMS",
+      "tags": "ad-free,dispatch,ems,fire,p25,public safety,scanner",
+      "listeners": 1,
+      "popularity": 51,
+      "lat": 29.58,
+      "lon": -81.21,
+      "locationPrecision": "exact",
+      "streamUrl": "https://trunkrelay.org/stream/florida-fire-ems.mp3",
+      "isLive": true,
+      "addedAt": "2026-12-25T17:14:22Z",
+      "activeEvent": null
+    },
+    {
+      "id": "1d606eda-3658-4bc5-8ffa-764ac94ce24f",
+      "name": "Flagler County Fire & EMS",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Florida",
+      "city": "Flagler County, Florida",
+      "category": "Fire & EMS",
+      "tags": "dispatch,ems,fire,flagler,p25,public safety,scanner",
+      "listeners": 1,
+      "popularity": 27,
+      "lat": 29.47,
+      "lon": -81.25,
+      "locationPrecision": "exact",
+      "streamUrl": "https://trunkrelay.org/stream/flagler-county-fl.mp3",
+      "isLive": true,
+      "addedAt": "2026-12-25T17:06:04Z",
+      "activeEvent": null
+    },
+    {
+      "id": "c56cf59c-31f9-49c3-af77-bf10489d1376",
+      "name": "Volusia County Fire Rescue",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Florida",
+      "city": "Volusia County, Florida",
+      "category": "Fire & EMS",
+      "tags": "daytona beach,ems,fire,public safety,scanner,vhf,volusia",
+      "listeners": 1,
+      "popularity": 21,
+      "lat": 29.21,
+      "lon": -81.02,
+      "locationPrecision": "exact",
+      "streamUrl": "https://trunkrelay.org/stream/volusia-county-fl.mp3",
+      "isLive": true,
+      "addedAt": "2026-12-25T17:03:35Z",
+      "activeEvent": null
+    },
+    {
+      "id": "eac8609e-57ab-4184-971c-01b2626e5218",
+      "name": "St. Johns County Fire Rescue",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Florida",
+      "city": "St. Johns County, Florida",
+      "category": "Fire & EMS",
+      "tags": "ems,fire,p25,public safety,scanner,st augustine,st johns",
+      "listeners": 1,
+      "popularity": 15,
+      "lat": 29.89,
+      "lon": -81.31,
+      "locationPrecision": "exact",
+      "streamUrl": "https://trunkrelay.org/stream/st-johns-county-fl.mp3",
+      "isLive": true,
+      "addedAt": "2026-12-25T17:01:12Z",
+      "activeEvent": null
+    },
+    {
+      "id": "0f5d89f0-66fa-40ce-b939-9f29f61fc505",
+      "name": "Perth Fire and Rescue Service Command",
+      "country": "Australia",
+      "countryCode": "AU",
+      "state": "Western Australia",
+      "city": "Perth, Western Australia",
+      "category": "Fire & EMS",
+      "tags": "fire scanner",
+      "listeners": 1,
+      "popularity": 3,
+      "lat": -31.95,
+      "lon": 115.86,
+      "locationPrecision": "city",
+      "streamUrl": "https://stream.warsug.info/WARSUG",
+      "isLive": true,
+      "addedAt": "2026-12-11T23:00:20Z",
+      "activeEvent": null
+    },
+    {
+      "id": "2902b289-aa78-4177-bafe-51b80a186770",
+      "name": "Kamloops Fire Rescue",
+      "country": "Canada",
+      "countryCode": "CA",
+      "state": "British Columbia",
+      "city": "Kamloops, British Columbia",
+      "category": "Fire & EMS",
+      "tags": "",
+      "listeners": 1,
+      "popularity": 2,
+      "lat": 50.6737,
+      "lon": -120.3453,
+      "locationPrecision": "exact",
+      "streamUrl": "https://icecast0.scanbc.com/kamloops",
+      "isLive": true,
+      "addedAt": "2026-12-13T16:43:47Z",
+      "activeEvent": null
+    },
+    {
+      "id": "31f60c1e-45e3-476d-9b24-cf928f174310",
+      "name": "Bay County Scanner",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Michigan",
+      "city": "Bay County, Michigan",
+      "category": "Public Safety",
+      "tags": "",
+      "listeners": 1,
+      "popularity": 1,
+      "lat": 43.7,
+      "lon": -83.98,
+      "locationPrecision": "city",
+      "streamUrl": "http://feeds.baycountyscanner.org:8010/scanner.mp3",
+      "isLive": true,
+      "addedAt": "2026-01-14T22:54:07Z",
+      "activeEvent": null
+    },
+    {
+      "id": "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
+      "name": "San Mateo Fire Dispatch Control 1",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "California",
+      "city": "San Mateo, California",
+      "category": "Fire & EMS",
+      "tags": "",
+      "listeners": 1,
+      "popularity": 1,
+      "lat": 37.56,
+      "lon": -122.32,
+      "locationPrecision": "city",
+      "streamUrl": "https://cast1.sql2.smrn.com/7401/",
+      "isLive": true,
+      "addedAt": "2026-12-25T16:13:08Z",
+      "activeEvent": null
+    },
+    {
+      "id": "1d1a3b16-4ed9-4a01-a62a-1d5bfc5db022",
+      "name": "NOAA Weather Radio WWG24 Puget Sound Marine",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Washington",
+      "city": "Puget Sound, Washington",
+      "category": "Weather",
+      "tags": "weather radio",
+      "listeners": 2,
+      "popularity": 11,
+      "lat": 47.6248,
+      "lon": -122.5209,
+      "locationPrecision": "exact",
+      "streamUrl": "https://wxradio.bobc.io/stream/WWG24",
+      "isLive": true,
+      "addedAt": "2026-12-11T23:56:44Z",
+      "activeEvent": null
+    },
+    {
+      "id": "15fd6562-7a59-4718-b7b8-bb39ec2eb7fa",
+      "name": "NOAA Weather Radio - Altoona, PA",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Pennsylvania",
+      "city": "Altoona, Pennsylvania",
+      "category": "Weather",
+      "tags": "",
+      "listeners": 1,
+      "popularity": 4,
+      "lat": 40.52,
+      "lon": -78.39,
+      "locationPrecision": "city",
+      "streamUrl": "http://streams.prosaic-expressions.com/wng589.mp3",
+      "isLive": true,
+      "addedAt": "2026-01-14T22:54:04Z",
+      "activeEvent": null
+    },
+    {
+      "id": "14130056-120c-11e9-a80b-52543be04c81",
+      "name": "NOAA Weather Radio - KHB36 - Manassas, VA",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Virginia",
+      "city": "Manassas, Virginia",
+      "category": "Weather",
+      "tags": "noaa,weather radio",
+      "listeners": 1,
+      "popularity": 2,
+      "lat": 38.75,
+      "lon": -77.48,
+      "locationPrecision": "city",
+      "streamUrl": "https://stream.mikev.com/khb36.mp3",
+      "isLive": true,
+      "addedAt": "2026-12-13T10:42:36Z",
+      "activeEvent": null
+    },
+    {
+      "id": "0eb3b45b-9e86-4d76-ad69-f066137d6796",
+      "name": "NOAA Weather Radio KDO89",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "Missouri",
+      "city": "Missouri",
+      "category": "Weather",
+      "tags": "noaa weather radio",
+      "listeners": 1,
+      "popularity": 0,
+      "lat": 38.4,
+      "lon": -92.5,
+      "locationPrecision": "state",
+      "streamUrl": "https://wxr.gwes-cdn.net/KDO89-Alt2",
+      "isLive": true,
+      "addedAt": "2026-12-02T01:12:02Z",
+      "activeEvent": null
+    },
+    {
+      "id": "eda0ed98-e296-475b-8ffd-9c42c3deea8a",
+      "name": "NOAA Weather Radio WNG706",
+      "country": "United States",
+      "countryCode": "US",
+      "state": "North Carolina",
+      "city": "North Carolina",
+      "category": "Weather",
+      "tags": "noaa weather radio,weather radio",
+      "listeners": 1,
+      "popularity": 0,
+      "lat": 35.6,
+      "lon": -79.4,
+      "locationPrecision": "state",
+      "streamUrl": "https://wxr.gwes-cdn.net/WNG706",
+      "isLive": true,
+      "addedAt": "2026-12-11T23:23:19Z",
+      "activeEvent": null
+    }
+  ],
+  "browse": {
+    "popular": [
+      "f74af9df-4ebb-47c5-be4c-8f422d8a4a1d",
+      "9d6d9530-ce29-45f5-af50-8f052716544e",
+      "1d606eda-3658-4bc5-8ffa-764ac94ce24f",
+      "c56cf59c-31f9-49c3-af77-bf10489d1376",
+      "eac8609e-57ab-4184-971c-01b2626e5218",
+      "16e2ffc0-ab42-4007-906a-7514607a4cc6",
+      "1d1a3b16-4ed9-4a01-a62a-1d5bfc5db022",
+      "15fd6562-7a59-4718-b7b8-bb39ec2eb7fa",
+      "0f5d89f0-66fa-40ce-b939-9f29f61fc505",
+      "2902b289-aa78-4177-bafe-51b80a186770",
+      "14130056-120c-11e9-a80b-52543be04c81",
+      "f8d2f332-a280-4d5c-8c94-dbc33ca9a8e1",
+      "31f60c1e-45e3-476d-9b24-cf928f174310",
+      "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
+      "0eb3b45b-9e86-4d76-ad69-f066137d6796",
+      "eda0ed98-e296-475b-8ffd-9c42c3deea8a"
+    ],
+    "newest": [
+      "f74af9df-4ebb-47c5-be4c-8f422d8a4a1d",
+      "1d606eda-3658-4bc5-8ffa-764ac94ce24f",
+      "c56cf59c-31f9-49c3-af77-bf10489d1376",
+      "eac8609e-57ab-4184-971c-01b2626e5218",
+      "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966",
+      "16e2ffc0-ab42-4007-906a-7514607a4cc6",
+      "2902b289-aa78-4177-bafe-51b80a186770",
+      "14130056-120c-11e9-a80b-52543be04c81",
+      "9d6d9530-ce29-45f5-af50-8f052716544e",
+      "1d1a3b16-4ed9-4a01-a62a-1d5bfc5db022",
+      "eda0ed98-e296-475b-8ffd-9c42c3deea8a",
+      "0f5d89f0-66fa-40ce-b939-9f29f61fc505",
+      "f8d2f332-a280-4d5c-8c94-dbc33ca9a8e1",
+      "0eb3b45b-9e86-4d76-ad69-f066137d6796",
+      "31f60c1e-45e3-476d-9b24-cf928f174310",
+      "15fd6562-7a59-4718-b7b8-bb39ec2eb7fa"
+    ],
+    "byArea": [
+      {
+        "name": "United States",
+        "count": 14,
+        "areas": [
+          {
+            "name": "Florida",
+            "count": 4,
+            "stationIds": [
+              "f74af9df-4ebb-47c5-be4c-8f422d8a4a1d",
+              "1d606eda-3658-4bc5-8ffa-764ac94ce24f",
+              "c56cf59c-31f9-49c3-af77-bf10489d1376",
+              "eac8609e-57ab-4184-971c-01b2626e5218"
+            ]
+          },
+          {
+            "name": "California",
+            "count": 2,
+            "stationIds": [
+              "9d6d9530-ce29-45f5-af50-8f052716544e",
+              "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966"
+            ]
+          },
+          {
+            "name": "Washington",
+            "count": 2,
+            "stationIds": [
+              "16e2ffc0-ab42-4007-906a-7514607a4cc6",
+              "1d1a3b16-4ed9-4a01-a62a-1d5bfc5db022"
+            ]
+          },
+          {
+            "name": "Michigan",
+            "count": 1,
+            "stationIds": [
+              "31f60c1e-45e3-476d-9b24-cf928f174310"
+            ]
+          },
+          {
+            "name": "Missouri",
+            "count": 1,
+            "stationIds": [
+              "0eb3b45b-9e86-4d76-ad69-f066137d6796"
+            ]
+          },
+          {
+            "name": "North Carolina",
+            "count": 1,
+            "stationIds": [
+              "eda0ed98-e296-475b-8ffd-9c42c3deea8a"
+            ]
+          },
+          {
+            "name": "Pennsylvania",
+            "count": 1,
+            "stationIds": [
+              "15fd6562-7a59-4718-b7b8-bb39ec2eb7fa"
+            ]
+          },
+          {
+            "name": "Tennessee",
+            "count": 1,
+            "stationIds": [
+              "f8d2f332-a280-4d5c-8c94-dbc33ca9a8e1"
+            ]
+          },
+          {
+            "name": "Virginia",
+            "count": 1,
+            "stationIds": [
+              "14130056-120c-11e9-a80b-52543be04c81"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Australia",
+        "count": 1,
+        "areas": [
+          {
+            "name": "Western Australia",
+            "count": 1,
+            "stationIds": [
+              "0f5d89f0-66fa-40ce-b939-9f29f61fc505"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Canada",
+        "count": 1,
+        "areas": [
+          {
+            "name": "British Columbia",
+            "count": 1,
+            "stationIds": [
+              "2902b289-aa78-4177-bafe-51b80a186770"
+            ]
+          }
+        ]
+      }
+    ],
+    "byGenre": [
+      {
+        "name": "Fire & EMS",
+        "count": 7,
+        "stationIds": [
+          "f74af9df-4ebb-47c5-be4c-8f422d8a4a1d",
+          "1d606eda-3658-4bc5-8ffa-764ac94ce24f",
+          "c56cf59c-31f9-49c3-af77-bf10489d1376",
+          "eac8609e-57ab-4184-971c-01b2626e5218",
+          "0f5d89f0-66fa-40ce-b939-9f29f61fc505",
+          "2902b289-aa78-4177-bafe-51b80a186770",
+          "9c70a3f2-5afd-4c5b-bd80-b681a4fc2966"
+        ]
+      },
+      {
+        "name": "Weather",
+        "count": 7,
+        "stationIds": [
+          "16e2ffc0-ab42-4007-906a-7514607a4cc6",
+          "f8d2f332-a280-4d5c-8c94-dbc33ca9a8e1",
+          "1d1a3b16-4ed9-4a01-a62a-1d5bfc5db022",
+          "15fd6562-7a59-4718-b7b8-bb39ec2eb7fa",
+          "14130056-120c-11e9-a80b-52543be04c81",
+          "0eb3b45b-9e86-4d76-ad69-f066137d6796",
+          "eda0ed98-e296-475b-8ffd-9c42c3deea8a"
+        ]
+      },
+      {
+        "name": "Police",
+        "count": 1,
+        "stationIds": [
+          "9d6d9530-ce29-45f5-af50-8f052716544e"
+        ]
+      },
+      {
+        "name": "Public Safety",
+        "count": 1,
+        "stationIds": [
+          "31f60c1e-45e3-476d-9b24-cf928f174310"
+        ]
+      }
+    ]
+  },
+  "events": {
+    "active": [],
+    "past": []
+  }
+}
