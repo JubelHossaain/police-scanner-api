@@ -17,7 +17,8 @@ Sources:
   4. radio-browser.info   - public-domain directory, free for commercial apps
   5. dir.xiph.org         - the public Icecast directory
 Events: National Weather Service, NIFC and BC Wildfire Service, San Francisco open data.
-Clips:  Internet Archive recordings under CC BY, CC BY-ND or public domain (see CLIPS).
+Clips:  recent U.S. Coast Guard rescue calls (DVIDS, public domain) and Internet Archive
+        recordings, public domain, CC BY or CC BY-ND (see COAST_GUARD_CLIPS and CLIPS).
 
 Run:  python3 fetch_stations.py
 Only the Python standard library is needed.
@@ -989,112 +990,256 @@ def collect_events(stations, old_api):
     return [e for e in ordered if not e["endedAt"]], past[:MAX_PAST_EVENTS]
 
 
-# Recordings on the Internet Archive whose uploader chose a license that allows use in
-# an app, commercial ones too. CC BY-ND means: play the file unchanged and show the credit.
-# No recording of a deadly event is included.
-CC_BY, CC_BY_ND3, CC_BY_ND4 = "CC BY 3.0 US", "CC BY-ND 3.0", "CC BY-ND 4.0"
+# Recordings from 2025 on, from the Internet Archive, whose uploader marked them as public
+# domain or chose a license that allows use in an app, commercial ones too. CC BY-ND means:
+# play the file unchanged and show the credit. No recording of a deadly event is included.
+PUBLIC, CC_BY, CC_BY_ND = "Public domain", "CC BY 4.0", "CC BY-ND 4.0"
 LICENSE_URLS = {
-    CC_BY: "https://creativecommons.org/licenses/by/3.0/us/",
-    CC_BY_ND3: "https://creativecommons.org/licenses/by-nd/3.0/",
-    CC_BY_ND4: "https://creativecommons.org/licenses/by-nd/4.0/",
-    "Public domain": "https://creativecommons.org/licenses/publicdomain/",
+    PUBLIC: "https://creativecommons.org/publicdomain/mark/1.0/",
+    CC_BY: "https://creativecommons.org/licenses/by/4.0/",
+    CC_BY_ND: "https://creativecommons.org/licenses/by-nd/4.0/",
 }
-# archive id, file, seconds, second where the call starts, title, caption, feed name, category,
-# recorded on, lat, lon, creator, license
+CLIP_DAYS = 1095          # older recordings leave the list by themselves
+MAX_NEW_CLIPS = 10        # how many recordings the script may add by itself
+# archive id, file, seconds, title, caption, station, category, recorded at (UTC),
+# lat, lon, creator, license
 CLIPS = [
-    ("MABostonPDXmasEve201720171224174533484217472", "MA Boston PD Xmas Eve 2017 201712241745-334842-17472.mp3",
-     1830, 992, "Boston Police put out a bulletin for Santa Claus", "License plate XMAS 1",
-     "Boston Police", "Funny", "2017-12-24", 42.36, -71.06, "Broadcastify", CC_BY_ND3),
-    ("CAMendocinoCountyVegFirePotterValley20170703175556821920214",
-     "CA Mendocino County veg fire Potter Valley 2017 07 03 1755-568219-20214.mp3",
-     1780, 360, "Engines and aircraft sent to a compost pile", "The wildfire that was not",
-     "Mendocino County Fire", "Funny", "2017-07-03", 39.32, -123.11, "Broadcastify", CC_BY_ND3),
-    ("VTStrattonFD20171212110225144324921", "VT Stratton FD 201712121102-251443-24921.mp3",
-     1591, 0, "Workers set off the fire alarm", "Just a typical call",
-     "Stratton Fire Department", "Funny", "2017-12-12", 43.04, -72.91, "Broadcastify", CC_BY_ND3),
-    ("NyDutchessCoMultiToneSetsDcnyfire11552086437", "ny dutchess co multi tone sets dcnyfire-1-1552086437.mp3",
-     81, 0, "So many tones for one announcement", "All that to cancel a training burn",
-     "Dutchess County Fire", "Weird", "2019-03-08", 41.77, -73.74, "OpenMHz", CC_BY_ND4),
-    ("mahyannisairportminorife20200109951am085159011522540",
-     "MA Hyannis Airport minor IFE 2020 01 09 951am 0851-590115-22540.mp3",
-     1896, 1123, "Small plane reports trouble in the air", "In-flight emergency at Hyannis Airport",
-     "Hyannis Fire Department", "Weird", "2020-01-09", 41.67, -70.28, "Broadcastify", CC_BY_ND4),
-    ("MABostonDerailAtJfkSta201906110453727757497", "MA Boston derail at jfk sta 2019 06 11 0453-727757-497.mp3",
-     1898, 1330, "Red Line train comes off the tracks", "Engine 21 arrives at JFK Station",
-     "Boston Fire Department", "Weird", "2019-06-11", 42.32, -71.05, "Broadcastify", CC_BY_ND4),
-    ("TNLawrenceCoSouthernAccent20190518145355SoutheastSta12D5838",
-     "TN Lawrence Co southern accent 2019-05-18-145355-SoutheastSta12-D5838.mp3",
-     35, 0, "Station 12 gets the call", "A real 35-second fire dispatch",
-     "Lawrence County Fire", "Weird", "2019-05-18", 35.24, -87.33, "Broadcastify", CC_BY_ND4),
-    ("ChicagoWeatherRadioAugust17th2010", "08-17-10KZZ58NOAARadio162.525MHz.KankakeeIllinois1158CDT.mp3",
-     474, 0, "When a real person read the forecast", "Live Chicago forecast from 2010",
-     "NOAA Weather Radio KZZ58", "Weird", "2010-08-17", 41.12, -87.86, "The Audio Archivist", "Public domain"),
-    ("PoliceChaseOctober92009OttawaCountyMichigan", "chase.mp3",
-     1009, 0, "Chase after a stolen police car", "Someone took the patrol car",
-     "Ottawa County Sheriff", "Intense", "2009-10-09", 42.96, -86.00, "Internet Archive user", CC_BY),
-    ("MAFitchburgPDChase201701231517803746071", "MA Fitchburg PD chase 201701231517-80374-6071.mp3",
-     1816, 0, "Police chase through Fitchburg", None,
-     "Fitchburg Police", "Intense", "2017-01-23", 42.58, -71.80, "Broadcastify", CC_BY_ND3),
-    ("CALAFDSkirballFireStart2017120606453771312846", "CA LAFD skirball fire start 201712060645-377131-2846.mp3",
-     1816, 600, "First minutes of the Skirball Fire", "Brush fire in Bel Air",
-     "Los Angeles Fire Department", "Intense", "2017-12-06", 34.09, -118.47, "Broadcastify", CC_BY_ND3),
-    ("CASanJoseBrush2018111115383718710703", "CA San Jose brush 2018 11 11 1538-37187-10703.mp3",
-     1825, 900, "Brush fire near San Jose", "Tier 2 response",
-     "San Jose Fire Department", "Intense", "2018-11-11", 37.34, -121.89, "Broadcastify", CC_BY_ND4),
-    ("ma-nantucket-house-explosion-2020-11-12-1047-274196-24348",
-     "MA Nantucket house explosion 2020 11 12 1047-274196-24348.mp3",
-     1824, 900, "House explosion on Nantucket", "An island crew on a busy day",
-     "Nantucket Fire Department", "Intense", "2020-11-12", 41.28, -70.10, "Nantucket FD / Broadcastify", CC_BY_ND4),
-    ("MAChelsea6thAlarm20180502141183764717295", "MA Chelsea 6th alarm 201805021411-837647-17295.mp3",
-     1832, 1440, "Two engines, then six alarms", "John Street, Chelsea",
-     "Chelsea Fire Department", "Intense", "2018-05-02", 42.39, -71.03, "Broadcastify", CC_BY_ND4),
-    ("ma-revere-5th-alarm-146pm-edt-tape-2021-05-20-1246", "MA Revere 5th alarm 146pm EDT tape 2021 05 20 1246.mp3",
-     1897, 1311, "Five-alarm fire in Revere", "First alarm on Endicott Avenue",
-     "Revere Fire Department", "Intense", "2021-05-20", 42.41, -71.01, "Revere FD", CC_BY_ND4),
-    ("la-new-orleans-fd-multi-alarm-2020-dec-08-1530-211273-549",
-     "LA - New Orleans FD - multi alarm - 2020 Dec 08 1530-211273-549.mp3",
-     1897, 0, "Sent to check on smoke, found a building on fire", "One pumper, four floors of fire",
-     "New Orleans Fire Department", "Intense", "2020-12-08", 29.95, -90.07, "New Orleans / Broadcastify", CC_BY_ND4),
-    ("MAWaltham20170723MassiveFire02335314926089", "MA Waltham 2017 07 23 massive fire 0233-531492-6089.mp3",
-     1832, 869, "Huge overnight fire in Waltham", None,
-     "Waltham Fire Department", "Intense", "2017-07-23", 42.38, -71.24, "Broadcastify", CC_BY_ND3),
-    ("20170113YarmouthMAWorkingFireRadioTape", "2017 01 13 Yarmouth MA working fire radio tape.mp3",
-     1831, 870, "House fire in Yarmouth", None,
-     "Yarmouth Fire Department", "Intense", "2017-01-13", 41.70, -70.23, "Broadcastify", CC_BY_ND3),
-    ("cagilroygasleaknov1020191110134791142631258",
-     "CA Gilroy gas leak Nov 10 2019 11 10 1347-911426-31258.mp3",
-     1824, 420, "Smell of gas in a Gilroy home", "Seven units on the way",
-     "Stevens Creek Fire Department", "Intense", "2019-11-10", 37.01, -121.57, "Broadcastify", CC_BY_ND4),
+    ("box-elder-county-emergency-radio-station.-placeholder-loop.-fri.-2026-10-17-t-00-53-53-z-1660.0k-hz",
+     "Box Elder County Emergency Radio Station. placeholder loop. Fri. 2026-10-17T00_53_53Z_1660.0kHz.mp3",
+     322, "The emergency station waiting for an emergency", "A county radio station on standby, 1660 AM",
+     "Box Elder County Emergency Radio", "Funny", "2026-10-17T00:53:53Z", 41.51, -112.02, "J. Christie", PUBLIC),
+    ("2-meters.-promentory-mtn.-ogden-utah.-sat.-2026-09-26-t-13-10-58-z-147260.0k-hz",
+     "2 meters. Promentory Mtn. Ogden, Utah. Sat. 2026-09-26T13_10_58Z_147260.0kHz.mp3",
+     1358, "Saturday morning on the mountain repeater", "Ham radio near Ogden, 147.260 MHz",
+     "Promontory Mountain Repeater", "Weird", "2026-09-26T13:10:58Z", 41.22, -111.97, "J. Christie", PUBLIC),
+    ("grinding-signal.-recorded-in-lsb.-wed.-2026-09-09-t-14-47-49-z-13034.0k-hz",
+     "Grinding signal. Recorded in LSB. Wed. 2026-09-09T14_47_49Z_13034.0kHz.mp3",
+     924, "What is this grinding signal?", "Maybe radar. Nobody is sure.",
+     "Shortwave 13034 kHz", "Weird", "2026-09-09T14:47:49Z", 38.90, -77.04, "J. Christie", PUBLIC),
+    ("bizarre-signals.-fri.-2026-08-28-t-14-06-47-z-13043.6k-hz",
+     "Bizarre signals. Fri. 2026-08-28T14_06_47Z_13043.6kHz.mp3",
+     691, "Crackling like a Geiger counter", "An unknown signal picked up near Washington, D.C.",
+     "Shortwave 13043 kHz", "Weird", "2026-08-28T14:06:47Z", 38.90, -77.04, "J. Christie", PUBLIC),
+    ("shannon-volmet-fades-to-nothing.-nearly-2-hours.-usb.-wed-2026-08-27-t-03-02-25-z-13264.0k-hz",
+     "Shannon VOLMET, fades to nothing. Nearly 2 hours. USB.  Wed, 2026-08-27T03_02_25Z_13264.0kHz.mp3",
+     6173, "Irish pilot weather, heard in Washington", "The signal slowly fades away",
+     "Shannon VOLMET", "Weird", "2026-08-27T03:02:25Z", 52.70, -8.92, "Internet Archive user", PUBLIC),
+    ("ctaf-unicom-u-47.-salt-lake-city.-wed.-2026-08-26-t-14-10-45-z-122700.0k-hz",
+     "CTAF Unicom U47. Salt Lake City. Wed. 2026-08-26T14_10_45Z_122700.0kHz.mp3",
+     2565, "Ground radio chatter at Salt Lake City airport", "Airport side frequency, 122.700 MHz",
+     "Salt Lake City Airport", "Intense", "2026-08-26T14:10:45Z", 40.79, -111.98, "J. Christie", PUBLIC),
+    ("farnsworth-peak-2m-repeater.-2026-08-20-t-14-25-22-z-147120.0k-hz",
+     "Farnsworth Peak 2m repeater. 2026-08-20T14_25_22Z_147120.0kHz.mp3",
+     1100, "A robot keeps saying the power is down", "No humans heard, only the robot voice",
+     "Farnsworth Peak Repeater", "Funny", "2026-08-20T14:25:22Z", 40.66, -112.20, "J. Christie", PUBLIC),
+    ("somebody-jamming-somebody.-mon.-2026-08-03-t-13-17-21-z-12000.0k-hz",
+     "Somebody jamming somebody. Mon. 2026-08-03T13_17_21Z_12000.0kHz.mp3",
+     461, "Somebody is jamming somebody", "Then the jamming stops",
+     "Shortwave 12000 kHz", "Weird", "2026-08-03T13:17:21Z", 38.90, -77.04, "Internet Archive user", PUBLIC),
+    ("trenton-military-reading-the-weather.-mon.-2026-08-03-t-13-04-52-z-15034.0k-hz",
+     "Trenton Military reading the weather. Mon. 2026-08-03T13_04_52Z_15034.0kHz.mp3",
+     2327, "Military radio reads out the weather", "Canadian Forces Base Trenton, live voice",
+     "CFB Trenton Military", "Weird", "2026-08-03T13:04:52Z", 44.12, -77.53, "Internet Archive user", PUBLIC),
+    ("nyc-atc-to-airlines.-usb.-m.-2026-07-06-t-14-56-42-z-13297.0k-hz",
+     "NYC ATC to airlines. USB. M. 2026-07-06T14_56_42Z_13297.0kHz.mp3",
+     444, "New York controllers call jets over the ocean", "Flights heading for the Caribbean",
+     "New York Air Traffic Control", "Intense", "2026-07-06T14:56:42Z", 40.64, -73.78, "Internet Archive user", PUBLIC),
+    ("possible-shortwave-fax.-mon.-2026-06-15-t-14-47-36-z-12751.0k-hz",
+     "Possible shortwave fax. Mon. 2026-06-15T14_47_36Z_12751.0kHz.mp3",
+     538, "A weather map sent as sound", "Shortwave fax for ships at sea",
+     "Coast Guard Boston Radiofax", "Weird", "2026-06-15T14:47:36Z", 42.36, -71.06, "J. Christie", PUBLIC),
+    ("cfb-trenton-reading-the-weather-in-upper-sideband.-2026-05-20-t-10-03-03-z-6754.0k-hz",
+     "CFB Trenton reading the weather in upper sideband. 2026-05-20T10_03_03Z_6754.0kHz.mp3",
+     1846, "Air force weatherman reads the forecast", "Weather for every base, one by one",
+     "CFB Trenton Military", "Weird", "2026-05-20T10:03:03Z", 44.12, -77.53, "J. Christie", PUBLIC),
+    ("mwara-hf-airline-frequency.-wed.-2026-05-13-t-14-48-14-z-13297.0k-hz",
+     "MWARA HF airline frequency. Wed. 2026-05-13T14_48_14Z_13297.0kHz.mp3",
+     1546, "Airliners check in over the Caribbean", "Long-range radio run from New York",
+     "New York Air Traffic Control", "Intense", "2026-05-13T14:48:14Z", 40.64, -73.78, "Internet Archive user", PUBLIC),
+    ("kslc-airport.-ground-frequency.-am.-2026-04-22-t-16-22-23-z-121900.0k-hz",
+     "KSLC airport. Ground frequency. AM. 2026-04-22T16_22_23Z_121900.0kHz.mp3",
+     788, "Guiding airliners to the runway", "Salt Lake City ground control, 121.900 MHz",
+     "Salt Lake City Ground Control", "Intense", "2026-04-22T16:22:23Z", 40.79, -111.98, "J. Christie", PUBLIC),
+    ("air-traffic-but-in-usb.-sun.-2026-04-12-t-13-56-05-z-13297.0k-hz",
+     "Air Traffic Controller to a JetBlue flight. AM mode. Sun. 2026-04-12T12_57_26Z_13297.0kHz.mp3",
+     248, "Controller calls a JetBlue flight", "Four minutes of long-range air traffic",
+     "New York Air Traffic Control", "Intense", "2026-04-12T12:57:26Z", 40.64, -73.78, "Internet Archive user", PUBLIC),
+    ("hf-communications-by-airliners.-sat.-2026-03-28-t-22-26-38-z-13297.0k-hz",
+     "HF communications by airliners. Sat. 2026-03-28T22_26_38Z_13297.0kHz.mp3",
+     511, "Saturday evening calls to airliners", "Airliners and New York controllers",
+     "New York Air Traffic Control", "Intense", "2026-03-28T22:26:38Z", 40.64, -73.78, "J. Christie", PUBLIC),
+    ("usaf.-usb-reading-letters-and-numbers.-sun.-2026-03-23-t-05-09-44-z-4724.0k-hz",
+     "USAF. USB reading letters and numbers. Sun. 2026-03-23T05_09_44Z_4724.0kHz.mp3",
+     512, "The Air Force reads out a coded message", "Letters and numbers, live on shortwave",
+     "US Air Force HF-GCS", "Intense", "2026-03-23T05:09:44Z", 38.90, -77.04, "Internet Archive user", PUBLIC),
+    ("wv-pendleton-co-franklin-fd-false-alarm-1744421019-3401",
+     "wv pendleton co franklin fd false alarm 1744421019-3401.mp3",
+     16, "The fire turned out to be a permitted burn", "False alarm in 16 seconds",
+     "Franklin Fire Department", "Funny", "2025-04-12T01:23:39Z", 38.64, -79.33, "Pendleton County, WV", CC_BY_ND),
 ]
+
+# Real distress calls that the U.S. Coast Guard released. No one died in these.
+# DVIDS number, audio path, seconds, title, caption, station, category, date, lat, lon, page views
+COAST_GUARD_CLIPS = [
+    (89818, "2601/DOD_111468446", 50, "Mayday: fishing boat taking on water", "All 9 people were rescued near St. George, Alaska",
+     "Coast Guard Alaska", "Intense", "2026-01-05", 56.60, -169.55, 226),
+    (87205, "2506/DOD_111095727", 19, "Mayday: boat sinking off Molokai", "Found clinging to a bait box and rescued near Molokai",
+     "Coast Guard Honolulu", "Intense", "2025-06-24", 21.12, -157.27, 200),
+    (86850, "2506/DOD_111039865", 6, "The Coast Guard calls this one a hoax", "Received at Bar Harbor, Maine",
+     "Coast Guard Bar Harbor", "Weird", "2025-06-02", 44.39, -68.20, 293),
+    (82648, "2409/DOD_110583627", 41, "Coast Guard plane warns boats about Helene", "Seek shelter at the nearest safe place",
+     "Coast Guard Air Station Clearwater", "Intense", "2024-09-24", 27.91, -82.69, 90),
+    (81975, "2408/DOD_110501553", 22, "Mayday: fire on a fishing boat", "All 6 people were rescued 105 miles out at sea",
+     "Coast Guard Northern New England", "Intense", "2024-08-11", 43.07, -70.76, 887),
+    (81652, "2407/DOD_110460127", 67, "Mayday: a whale capsized our boat", "Both people were rescued unhurt in New Hampshire",
+     "Coast Guard Northern New England", "Weird", "2024-07-23", 43.04, -70.71, 1114),
+]
+# The rules at https://www.dvidshub.net/about/copyright ask for the second sentence.
+DVIDS_CREDIT = ("U.S. Coast Guard, via DVIDS, Public domain. The appearance of U.S. Department of War (DoW) "
+                "visual information does not imply or constitute DoW endorsement.")
+
+# find_archive_clips only accepts files named by a radio receiver (date, time and frequency in
+# the name) with a title about aviation, marine, police, fire or emergency radio.
+RECEIVER_FILE = re.compile(r"(\d{4}-\d\d-\d\d)T(\d\d)_(\d\d)_(\d\d)Z_([\d.]+)kHz\.mp3$")
+CLIP_TOPIC = re.compile(r"\b(ATC|air ?traffic|airliners?|airport|CTAF|unicom|MWARA|VOLMET|coast guard|USCG|"
+                        r"marine radio|police|sheriff|fire (dispatch|department|dept)|EMS|emergency radio)\b", re.I)
+CLIP_BLOCKED = re.compile(r"shoot|shot|kill|dead|death|fatal|died|suicid|murder|rape|abus|child|crash|music|"
+                          r"\bsong|sermon|preach|podcast", re.I)
+
+
+def clip(item, file, seconds, title, caption, station, kind, recorded, lat, lon, creator, license_name):
+    return {
+        "id": item, "title": title, "stationName": station, "lat": lat, "lon": lon, "category": kind,
+        "caption": caption, "creatorName": creator, "isTopCreator": False, "createdAt": recorded,
+        "plays": 0, "likes": 0, "commentCount": 0,
+        "audioUrl": f"https://archive.org/download/{item}/{urllib.parse.quote(file)}",
+        "durationSeconds": seconds, "startSeconds": 0,
+        "license": license_name, "licenseUrl": LICENSE_URLS[license_name],
+        "credit": f"{creator}, via Internet Archive, {license_name}",
+        "sourceUrl": f"https://archive.org/details/{item}",
+    }
+
+
+def archive_search(query, fields, rows):
+    params = [("q", query), ("rows", str(rows)), ("output", "json"), ("sort[]", "addeddate desc")]
+    url = "https://archive.org/advancedsearch.php?" + urllib.parse.urlencode(params + [("fl[]", f) for f in fields])
+    return json.loads(http_get(url))["response"]["docs"]
+
+
+def coast_guard_clip(number, path, seconds, title, caption, station, kind, day, lat, lon, views):
+    return {
+        "id": f"dvids-{number}", "title": title, "stationName": station, "lat": lat, "lon": lon,
+        "category": kind, "caption": caption, "creatorName": "U.S. Coast Guard", "isTopCreator": False,
+        "createdAt": f"{day}T12:00:00Z",      # the hour is not published
+        "plays": views, "likes": 0, "commentCount": 0,
+        "audioUrl": f"https://d34w7g4gy10iej.cloudfront.net/audio/{path}.mp3",
+        "durationSeconds": seconds, "startSeconds": 0,
+        "license": PUBLIC, "licenseUrl": "https://www.dvidshub.net/about/copyright",
+        "credit": DVIDS_CREDIT, "sourceUrl": f"https://www.dvidshub.net/audio/{number}",
+    }
+
+
+def find_coast_guard_clips(known):
+    """New Coast Guard rescue or hoax calls in the DVIDS audio feed, which lists about one day."""
+    feed = http_get("https://www.dvidshub.net/rss/audio")
+    feed = feed.decode("utf-8", "replace") if isinstance(feed, bytes) else feed
+    found = []
+    for item in re.findall(r"(?s)<item>(.*?)</item>", feed):
+        number = re.search(r"/audio/(\d+)/", item)
+        text = html.unescape(re.sub(r"<!\[CDATA\[|\]\]>|<[^>]+>", " ", item))
+        good = re.search(r"rescued|no reported injuries|hoax|false distress", text, re.I)
+        call = re.search(r"mayday|distress|hoax|channel 16|VHF", text, re.I)
+        if not number or f"dvids-{number[1]}" in known or not re.search(r"coast guard", text, re.I):
+            continue
+        if not good or not call or re.search(CLIP_BLOCKED.pattern + r"|collision|missing|recover", text, re.I):
+            continue
+        page = http_get(f"https://www.dvidshub.net/audio/{number[1]}")
+        page = page.decode("utf-8", "replace") if isinstance(page, bytes) else page
+        plain = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", page))
+        path = re.search(r"/audio/(\d{4}/DOD_\d+)\.mp3", page)
+        date = re.search(r"Date Taken: (\d\d)\.(\d\d)\.(\d{4})", plain)
+        length = re.search(r"Length: (\d\d):(\d\d):(\d\d)", plain)
+        views = re.search(r"Web Views: ([\d,]+)", plain)
+        if not (path and date and length) or "PUBLIC DOMAIN" not in plain:
+            continue
+        hours, minutes, seconds = map(int, length.groups())
+        title = html.unescape(re.search(r"(?s)<title>(.*?)</title>", item)[1]).strip()
+        title = re.sub(r"^AUDIO:\s*", "", title)
+        found.append(coast_guard_clip(
+            number[1], path[1], hours * 3600 + minutes * 60 + seconds, title, None, "U.S. Coast Guard",
+            "Weird" if re.search(r"hoax|false", text, re.I) else "Intense",
+            f"{date[3]}-{date[1]}-{date[2]}", None, None, int(views[1].replace(",", "")) if views else 0))
+    return found
+
+
+def find_archive_clips(known):
+    """Recent openly licensed receiver recordings that are not in `known` (ids)."""
+    since = (datetime.now(timezone.utc) - timedelta(days=60)).strftime("%Y-%m-%d")
+    today = datetime.now(timezone.utc).strftime("%Y-%m-%d")
+    docs = archive_search(
+        f"mediatype:audio AND date:[{since} TO {today}] AND licenseurl:* AND title:(ATC OR \"air traffic\" OR "
+        "airliners OR airlines OR airport OR CTAF OR unicom OR MWARA OR VOLMET OR \"coast guard\" OR USCG OR "
+        "\"marine radio\" OR police OR sheriff OR fire OR EMS OR \"emergency radio\")",
+        ("identifier", "title", "licenseurl"), 200)
+    allowed = {"publicdomain/mark/1.0": PUBLIC, "publicdomain/zero/1.0": PUBLIC,
+               "licenses/by/4.0": CC_BY, "licenses/by-nd/4.0": CC_BY_ND}
+    found = []
+    for doc in docs:
+        title, item = doc.get("title", ""), doc["identifier"]
+        license_name = allowed.get(doc["licenseurl"].split("creativecommons.org/")[-1].strip("/"))
+        if not license_name or item in known or not CLIP_TOPIC.search(title) or CLIP_BLOCKED.search(title):
+            continue
+        if not re.search(r"\dk-?hz", item, re.I):
+            continue
+        info = json.loads(http_get(f"https://archive.org/metadata/{item}"))
+        about = f"{title} {info['metadata'].get('description', '')}"
+        file = next((f for f in info["files"] if RECEIVER_FILE.search(f["name"])), None)
+        if not file or CLIP_BLOCKED.search(about):
+            continue
+        day, hour, minute, second, khz = RECEIVER_FILE.search(file["name"]).groups()
+        seconds = 0
+        for part in str(file.get("length") or "0").split(":"):
+            seconds = seconds * 60 + float(part)
+        name = re.split(r"\s*(?:\b[A-Z][a-z]{0,4}[.,]+\s*)?\d{4}-\d\d-\d\d", title)[0].strip(" .,")
+        mhz = float(khz) / 1000
+        creator = info["metadata"].get("creator") if license_name != PUBLIC else None
+        found.append(clip(item, file["name"], round(seconds), name, None,
+                          f"Radio {mhz:.3f} MHz", "Intense", f"{day}T{hour}:{minute}:{second}Z", None, None,
+                          creator if isinstance(creator, str) else "Internet Archive user", license_name))
+        if len(found) == MAX_NEW_CLIPS:
+            break
+    return found
 
 
 def load_clips(old_api):
-    """CLIPS with real play and like counts from the Internet Archive."""
-    counts = {c["id"]: (c["plays"], c["likes"], c["commentCount"]) for c in old_api.get("clips", [])}
-    try:
-        query = urllib.parse.urlencode(
-            [("q", "identifier:(" + " OR ".join(f'"{c[0]}"' for c in CLIPS) + ")"), ("rows", "200"),
-             ("output", "json")] + [("fl[]", f) for f in ("identifier", "downloads", "num_favorites", "num_reviews")])
-        for doc in json.loads(http_get(f"https://archive.org/advancedsearch.php?{query}"))["response"]["docs"]:
-            counts[doc["identifier"]] = (int(doc.get("downloads") or 0), int(doc.get("num_favorites") or 0),
-                                         int(doc.get("num_reviews") or 0))
-    except Exception as error:
-        print(f"Clip counts not updated: {error!r}", file=sys.stderr)
+    """Recent clips, newest first, with real play and like counts from the Internet Archive."""
+    clips = [coast_guard_clip(*row) for row in COAST_GUARD_CLIPS] + [clip(*row) for row in CLIPS]
+    curated = {c["id"] for c in clips}
+    old = {c["id"]: c for c in old_api.get("clips", [])}
+    # Clips found on earlier runs are kept; the ones from before this list was renewed are not.
+    kept = [c for c in old.values() if c["id"] not in curated and (
+        c["id"].startswith("dvids-") or RECEIVER_FILE.search(urllib.parse.unquote(c["audioUrl"])))]
+    for find in (find_coast_guard_clips, find_archive_clips):
+        try:
+            kept = find(curated | {c["id"] for c in kept}) + kept
+        except Exception as error:
+            print(f"No new clips this time: {find.__name__}: {error!r}", file=sys.stderr)
+    clips += sorted(kept, key=lambda c: c["createdAt"], reverse=True)[:MAX_NEW_CLIPS]
 
-    clips = []
-    for (item, file, seconds, start, title, caption, feed, kind, day, lat, lon, creator, license_name) in CLIPS:
-        plays, likes, comments = counts.get(item, (0, 0, 0))
-        clips.append({
-            "id": item, "title": title, "stationName": feed, "lat": lat, "lon": lon, "category": kind,
-            "caption": caption, "creatorName": creator, "isTopCreator": False,
-            "createdAt": f"{day}T12:00:00Z",      # the recording date; the hour is not known
-            "plays": plays, "likes": likes, "commentCount": comments,
-            "audioUrl": f"https://archive.org/download/{item}/{urllib.parse.quote(file)}",
-            "durationSeconds": seconds, "startSeconds": start,
-            "license": license_name, "licenseUrl": LICENSE_URLS[license_name],
-            "credit": f"{creator}, via Internet Archive, {license_name}",
-            "sourceUrl": f"https://archive.org/details/{item}",
-        })
+    oldest = utc(datetime.now(timezone.utc) - timedelta(days=CLIP_DAYS))
+    clips = sorted((c for c in clips if c["createdAt"] >= oldest), key=lambda c: c["createdAt"], reverse=True)
+    fields = {"downloads": "plays", "num_favorites": "likes", "num_reviews": "commentCount"}
+    try:
+        query = "identifier:(" + " OR ".join(f'"{c["id"]}"' for c in clips
+                                              if not c["id"].startswith("dvids-")) + ")"
+        counts = {d["identifier"]: d for d in archive_search(query, ("identifier", *fields), 100)}
+    except Exception as error:
+        counts = {}
+        print(f"Clip counts not updated: {error!r}", file=sys.stderr)
+    for c in clips:
+        for source, name in fields.items():
+            last = old.get(c["id"], c)[name]
+            c[name] = int(counts[c["id"]].get(source) or 0) if c["id"] in counts else last
     return clips
 
 
